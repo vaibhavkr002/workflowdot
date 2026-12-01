@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WORKFLOW. — Same-Handwriting Notes, ATS Resume &amp; Free PDF Tools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Indie+Flower&family=JetBrains+Mono:wght@400;600;700&family=Patrick+Hand&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Reenie+Beanie&family=Space+Grotesk:wght@600;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="assets/css/main.css" />
+</head>
+<body>
+  <header id="sharedNavbar"></header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="editorial-hero">
+      <div class="container">
+        <div class="hero-top-row">
+          <h1 class="hero-display">
+            NOTES THAT<br />
+            LOOK LIKE<br />
+            YOUR OWN<br />
+            HANDWRITING.
+          </h1>
+          <div class="hero-brand-col">
+            <div class="hero-brand-mark">(WORKFLOW) &mdash;</div>
+            <p style="margin:10px 0 0;color:#64748b;font-size:14px;">
+              Pay-as-you-go Same-Handwriting Notes &amp; Assignments with strict page-slab locks, plus free browser-only ATS Resume &amp; PDF tools.
+            </p>
+          </div>
+        </div>
+
+        <!-- FEATURED VERMILION SHOWCASE BANNER -->
+        <div class="vermilion-showcase">
+          <div class="showcase-watermark" aria-hidden="true">01 / STUDIO</div>
+
+          <div class="showcase-sidebar">
+            <div class="mono" style="font-size:11px;opacity:0.88;text-transform:uppercase;letter-spacing:0.06em;">&copy; WORKFLOW. Studio</div>
+            <a href="handwriting-studio.html" class="showcase-jump-link">
+              <span>Handwriting Studio</span>
+              <span class="link-arrow">&rarr;</span>
+            </a>
+            <a href="#slabOverview" class="showcase-jump-link">
+              <span>8 / 15 / 30 / 50 Page Slabs</span>
+              <span class="link-arrow">&rarr;</span>
+            </a>
+            <a href="resume-editor.html" class="showcase-jump-link">
+              <span>Free ATS Resume</span>
+              <span class="link-arrow">&rarr;</span>
+            </a>
+            <a href="pdf-tools.html" class="showcase-jump-link">
+              <span>Free PDF Tools</span>
+              <span class="link-arrow">&rarr;</span>
+            </a>
+            <div style="margin-top:8px;">
+              <a href="handwriting-studio.html" class="btn btn-dark btn-sm">Launch Studio &rarr;</a>
+            </div>
+          </div>
+
+          <div class="showcase-inner-dark">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+              <span class="badge badge-vermilion">FEATURED STUDIO</span>
+              <span class="live-wallet-chip">
+                <span class="live-green-dot"></span>
+                <span>WALLET: <span id="heroWalletVal" class="mono">₹50</span></span>
+              </span>
+            </div>
+
+            <div>
+              <h2 style="margin:0 0 8px;font-family:'Syne',sans-serif;font-size:clamp(1.3rem,2.4vw,1.75rem);line-height:1.12;text-transform:uppercase;">
+                Same-Handwriting Notes &amp; Assignment Studio
+              </h2>
+              <p style="margin:0;color:#94a3b8;font-size:14px;max-width:640px;">
+                Ruled or plain A4 sheets with per-character jitter, flowcharts, bar charts, and strict page-slab caps. Zero server storage.
+              </p>
+            </div>
+
+            <div class="slab-mini-row" id="heroSlabMiniRow">
+              <button type="button" class="slab-mini-pill active" data-pages="8" data-price="10">
+                <strong>8P &middot; ₹10</strong>
+              </button>
+              <button type="button" class="slab-mini-pill" data-pages="15" data-price="19">
+                <strong>15P &middot; ₹19</strong>
+              </button>
+              <button type="button" class="slab-mini-pill" data-pages="30" data-price="35">
+                <strong>30P &middot; ₹35</strong>
+              </button>
+              <button type="button" class="slab-mini-pill" data-pages="50" data-price="59">
+                <strong>50P &middot; ₹59</strong>
+              </button>
+            </div>
+
+            <!-- REALISTIC STUDENT HANDWRITTEN NOTEBOOK PREVIEW -->
+            <div class="notebook-sheet-preview">
+              <div class="sheet-top-meta">
+                <div class="sheet-heading-wrap">
+                  <span class="sheet-handwritten-heading" data-hw-ink="gel">Unit 2: CPU Scheduling</span>
+                  <svg class="wavy-underline" viewBox="0 0 210 12" width="195" height="10" fill="none" aria-hidden="true">
+                    <path d="M2 5 Q 35 2, 70 5.5 T 140 4.5 T 206 5.5" stroke="#16377a" stroke-width="1.7" stroke-linecap="round" opacity="0.88" />
+                    <path d="M5 9.5 Q 45 7, 92 9.8 T 198 8.5" stroke="#16377a" stroke-width="1.2" stroke-linecap="round" opacity="0.7" />
+                  </svg>
+                </div>
+                <div class="sheet-notebook-date">
+                  <span>Date: 30/11/26</span>
+                  <span id="heroPageStamp">Page 01 / 08</span>
+                </div>
+              </div>
+
+              <div class="sheet-handwritten-body">
+                <span class="sheet-margin-note note-q">Q.1</span>
+                <span class="sheet-margin-note note-ans">Ans.</span>
+                <span class="sheet-margin-note note-imp">Imp *</span>
+
+                <div class="hw-ink-line" data-hw-text="-> CPU scheduling optimizes throughput &amp; turnaround time by dispatching tasks from the ready queue in bounded quanta."></div>
+                <div class="hw-ink-line" style="margin-top:4px;" data-hw-text="1) Keeps CPU busy &amp; lowers waiting time across processes."></div>
+
+                <!-- Rough Hand-Sketched SVG Flowchart -->
+                <div class="sheet-flow-sketch" aria-label="Hand-sketched CPU scheduling diagram">
+                  <svg viewBox="0 0 430 62" width="100%" height="58" fill="none" style="max-width:420px;overflow:visible;">
+                    <!-- Box 1: Ready Queue -->
+                    <path d="M4 13 L110 11 L112 48 L6 50 Z" stroke="#16377a" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M2 15 L108 13" stroke="#16377a" stroke-width="0.9" opacity="0.45" />
+                    <text x="58" y="34" text-anchor="middle" fill="#16377a" font-family="Caveat, cursive" font-size="16" font-weight="700">Ready Queue</text>
+
+                    <!-- Curved Arrow 1 -->
+                    <path d="M114 31 Q 134 26, 152 30" stroke="#16377a" stroke-width="1.6" stroke-linecap="round" />
+                    <path d="M146 25 L153 30 L146 35" stroke="#16377a" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" />
+
+                    <!-- Box 2: CPU Burst -->
+                    <path d="M158 12 L258 14 L256 49 L156 47 Z" stroke="#182848" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+                    <text x="207" y="35" text-anchor="middle" fill="#182848" font-family="Caveat, cursive" font-size="16" font-weight="700">CPU Burst</text>
+
+                    <!-- Curved Arrow 2 -->
+                    <path d="M261 31 Q 280 35, 299 30" stroke="#16377a" stroke-width="1.6" stroke-linecap="round" />
+                    <path d="M293 25 L300 30 L293 35" stroke="#16377a" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" />
+
+                    <!-- Box 3: I/O Wait -->
+                    <path d="M306 14 L402 12 L404 48 L305 50 Z" stroke="#16377a" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+                    <text x="354" y="35" text-anchor="middle" fill="#16377a" font-family="Caveat, cursive" font-size="16" font-weight="700">I/O Wait</text>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="sheet-bottom-note" data-hw-text="* Bounded by your active page slab (up to 8 pages max).">
+                * Bounded by <strong id="heroMaxPagesTxt">8 pages</strong> slab
+              </div>
+            </div>
+
+            <!-- BALANCED BOTTOM ACTION ROW -->
+            <div class="showcase-action-row">
+              <a href="handwriting-studio.html?slab=8" class="btn btn-primary" id="heroCreateNotesBtn">
+                Create Handwriting Notes &rarr;
+              </a>
+              <div class="showcase-trust-list">
+                <span>&#10003; Instant PDF Export</span>
+                <span>&#10003; Diagrams &amp; Charts</span>
+                <span>&#10003; Zero Server Storage</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- HORIZONTAL QUICK-FILTER STRIP -->
+        <div class="pill-strip" id="studioFilterStrip" role="tablist" aria-label="Filter Studios">
+          <button type="button" class="filter-pill active" data-filter="all">All Studios</button>
+          <button type="button" class="filter-pill" data-filter="handwriting">Handwriting Slabs</button>
+          <button type="button" class="filter-pill" data-filter="project">Project Maker (₹15)</button>
+          <button type="button" class="filter-pill" data-filter="dashboard">Dashboard (₹5)</button>
+          <button type="button" class="filter-pill" data-filter="slides">Slides (₹10)</button>
+          <button type="button" class="filter-pill" data-filter="all">View All</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAID AI STUDIOS (80%+ VALUE SLABS) -->
+    <section class="section" id="studyDrops">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Paid AI Studios (Pay-As-You-Go)</h2>
+        </div>
+
+        <div class="portrait-grid" id="portraitGrid">
+          <!-- Card 01 -->
+          <a href="handwriting-studio.html" class="portrait-card" data-cat="handwriting">
+            <span class="portrait-num">01</span>
+            <div class="mini-ruled-card" aria-hidden="true">
+              <div style="font-family:'Caveat',cursive;font-size:21px;font-weight:700;line-height:1.15;">
+                8P &middot; 15P &middot; 30P &middot; 50P
+              </div>
+              <span class="mini-ruled-tag">DIAGRAMS + PDF/DOCX</span>
+            </div>
+            <div class="portrait-bottom">
+              <div>
+                <h3 class="portrait-title">Same-Handwriting Notes</h3>
+                <div class="portrait-sub">₹10–₹59 &middot; Up to 50 Pages</div>
+              </div>
+              <span class="circle-arrow">&rarr;</span>
+            </div>
+          </a>
+
+          <!-- Card 02 -->
+          <a href="project-builder.html" class="portrait-card" data-cat="project">
+            <span class="portrait-num">02</span>
+            <div class="mini-tree-card" aria-hidden="true">
+              <div class="mini-tree-row">
+                <span style="color:#ff8b5e;font-weight:700;">&#128193; project-root/</span>
+                <span class="mini-pill-ext">.ZIP</span>
+              </div>
+              <div>&nbsp;&#9500;&#9472; &#128196; workflow.js</div>
+              <div>&nbsp;&#9492;&#9472; &#128196; README.md</div>
+            </div>
+            <div class="portrait-bottom">
+              <div>
+                <h3 class="portrait-title">Project Making</h3>
+                <div class="portrait-sub">₹15 / Project &middot; ZIP Export</div>
+              </div>
+              <span class="circle-arrow">&rarr;</span>
+            </div>
+          </a>
+
+          <!-- Card 03 -->
+          <a href="dashboard-builder.html" class="portrait-card" data-cat="dashboard">
+            <span class="portrait-num">03</span>
+            <div class="mini-analyst-viz" aria-hidden="true">
+              <div class="mini-kpi-pills">
+                <span class="mini-pill-delta">+14.2% VAR</span>
+                <span class="mini-pill-ext">.HTML</span>
+              </div>
+              <div class="mini-bars-row">
+                <div class="mini-bar-col" style="height:56%;"></div>
+                <div class="mini-bar-col" style="height:92%;"></div>
+                <div class="mini-bar-col" style="height:72%;"></div>
+              </div>
+              <div class="mini-filter-strip">
+                <span>FILTER: ALL</span>
+                <span style="color:#6ee7b7;">SORT &#8597;</span>
+              </div>
+            </div>
+            <div class="portrait-bottom">
+              <div>
+                <h3 class="portrait-title">Dashboard Creator</h3>
+                <div class="portrait-sub">₹5 / Dashboard &middot; CSV &amp; Charts</div>
+              </div>
+              <span class="circle-arrow">&rarr;</span>
+            </div>
+          </a>
+
+          <!-- Card 04 -->
+          <a href="slides-builder.html" class="portrait-card" data-cat="slides">
+            <span class="portrait-num">04</span>
+            <div class="mini-tools-grid" aria-hidden="true">
+              <div class="mini-tool-pill">16:9 Stage</div>
+              <div class="mini-tool-pill">6–10 Slides</div>
+              <div class="mini-tool-pill">Flow + Chart</div>
+              <div class="mini-tool-pill accent">.PPTX</div>
+            </div>
+            <div class="portrait-bottom">
+              <div>
+                <h3 class="portrait-title">Slides Deck Builder</h3>
+                <div class="portrait-sub">₹10 / Deck &middot; PPTX &amp; HTML</div>
+              </div>
+              <span class="circle-arrow">&rarr;</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FREE BROWSER UTILITIES (₹0) -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Free Browser Utilities (₹0)</h2>
+          <span class="badge badge-dark">100% CLIENT-SIDE &middot; ZERO UPLOADS</span>
+        </div>
+
+        <div class="grid-4">
+          <div class="surface-card">
+            <span class="badge">FREE &middot; ATS</span>
+            <h3 style="margin:14px 0 8px;font-family:'Syne',sans-serif;font-size:18px;">ATS Resume Editor</h3>
+            <p style="margin:0 0 18px;color:#64748b;font-size:13px;">Single-column ATS resume builder with live preview, localStorage auto-save, and instant PDF print/export.</p>
+            <a href="resume-editor.html" class="btn btn-outline btn-sm">Open Resume Editor &rarr;</a>
+          </div>
+
+          <div class="surface-card">
+            <span class="badge">FREE &middot; .DOCX</span>
+            <h3 style="margin:14px 0 8px;font-family:'Syne',sans-serif;font-size:18px;">Browser Word Editor</h3>
+            <p style="margin:0 0 18px;color:#64748b;font-size:13px;">Full A4 Word processor with 20 fonts, tables, diagrams, Open .docx, and instant .docx / PDF export.</p>
+            <a href="word-editor.html" class="btn btn-outline btn-sm">Open Word Editor &rarr;</a>
+          </div>
+
+          <div class="surface-card">
+            <span class="badge badge-vermilion">2 FREE &middot; THEN ₹2 / PDF</span>
+            <h3 style="margin:14px 0 8px;font-family:'Syne',sans-serif;font-size:18px;">Interactive PDF Editor</h3>
+            <p style="margin:0 0 18px;color:#64748b;font-size:13px;">Edit existing PDF words &amp; sentences, add diagram boxes, arrows, shapes, pen sketches, and images. First 2 PDFs free, then ₹2 per PDF.</p>
+            <a href="pdf-editor.html" class="btn btn-outline btn-sm">Open PDF Editor &rarr;</a>
+          </div>
+
+          <div class="surface-card">
+            <span class="badge">FREE &middot; TOOLS</span>
+            <h3 style="margin:14px 0 8px;font-family:'Syne',sans-serif;font-size:18px;">PDF Tools</h3>
+            <p style="margin:0 0 18px;color:#64748b;font-size:13px;">Convert PDF &harr; Word, Image &harr; PDF, PDF &rarr; PNG, and Merge / Split / Reorder / Delete pages 100% in browser.</p>
+            <a href="pdf-tools.html" class="btn btn-outline btn-sm">Open PDF Tools &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOCIAL · VIDEO EDITING SHOWCASE (3-CARD GRID) -->
+    <section class="section" id="socialVideoSection">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Social &middot; Video Editing</h2>
+          <span class="badge badge-vermilion">9:16 REELS &middot; 4:5 FEED &middot; 1:1 &middot; 16:9</span>
+        </div>
+
+        <div class="social-grid-3">
+          <!-- Card 1: Browser Social Video Editor -->
+          <div class="surface-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;">
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <span class="badge badge-dark">100% BROWSER &middot; ZERO AI</span>
+                <span class="badge">CANVAS + WEB AUDIO</span>
+              </div>
+              <h3 style="margin:0;font-family:'Syne',sans-serif;font-size:19px;">Browser Social Video Editor</h3>
+              <p style="margin:0;color:#64748b;font-size:13.5px;line-height:1.55;">
+                Edit MP4/WebM/MOV clips locally with HTML5 Canvas &amp; Web Audio. Switch 9:16 / 4:5 / 1:1 / 16:9, trim/split, adjust speed, mix audio, apply color grades &amp; drag captions/stickers, and export WebM / PNG / JSON.
+              </p>
+            </div>
+            <div>
+              <a href="social-video-editor.html" class="btn btn-primary btn-sm">Open Social Video Editor &rarr;</a>
+            </div>
+          </div>
+
+          <!-- Card 2: Image Upscaler (₹2 / Image · Zero AI) -->
+          <div class="surface-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;">
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <span class="badge badge-vermilion">PAID &middot; ₹2 / IMAGE</span>
+                <span class="badge">ZERO AI &middot; UP TO 4K</span>
+              </div>
+              <h3 style="margin:0;font-family:'Syne',sans-serif;font-size:19px;">Image Upscaler</h3>
+              <p style="margin:0;color:#64748b;font-size:13.5px;line-height:1.55;">
+                Upload any image locally, scale resolution up to 4K with crisp mathematical edge sharpening, clarity, and noise softening, and export PNG / JPG.
+              </p>
+            </div>
+            <div>
+              <a href="image-upscaler.html" class="btn btn-dark btn-sm">Upscale Image (₹2) &rarr;</a>
+            </div>
+          </div>
+
+          <!-- Card 5: Video Upscaler (₹15 · Max 5 Min · Up to 4K · Zero AI) -->
+          <div class="dark-card" style="padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;">
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <span class="badge badge-vermilion">PAID &middot; ₹15 &middot; MAX 5 MIN</span>
+                <span class="badge" style="background:rgba(255,255,255,0.12);color:#fff;">420P &rarr; 4K &middot; ZERO AI</span>
+              </div>
+              <h3 style="margin:0;font-family:'Syne',sans-serif;font-size:19px;">Video Upscaler</h3>
+              <p style="margin:0;color:#94a3b8;font-size:13.5px;line-height:1.55;">
+                Upload clips up to 5 minutes (300s) max, upscale from 420p/720p up to 1080p / 2K / 4K canvas resolution with sharpness &amp; clarity polish, and export WebM.
+              </p>
+            </div>
+            <div>
+              <a href="video-upscaler.html" class="btn btn-primary btn-sm">Upscale Video (₹15) &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW USER TRIAL BONUS BANNER -->
+    <section class="section" id="trialBonusSection">
+      <div class="container">
+        <div class="dark-card" style="background:radial-gradient(circle at 85% 25%, rgba(255,71,19,0.34), #0c0f14 60%);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;">
+          <div>
+            <span class="badge badge-vermilion">FREE STARTER TRIAL</span>
+            <h2 style="margin:12px 0 6px;font-family:'Syne',sans-serif;font-size:24px;">
+              Claim Free New-User Trial Bonus (₹15 Starter Credit)
+            </h2>
+            <p style="margin:0;color:#94a3b8;font-size:14px;max-width:620px;">
+              Unlock ₹15 free starter balance immediately to test Handwriting Notes (₹10), Responsive Dashboard (₹5), or Project Making (₹15).
+            </p>
+          </div>
+          <button type="button" class="btn btn-primary" id="openTrialModalBtn">
+            Claim ₹15 Free Trial &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TILTED VERMILION RIBBON DIVIDER -->
+    <div class="angled-ribbon-wrap" aria-hidden="true">
+      <div class="angled-ribbon">
+        <div class="ribbon-track">
+          <div class="ribbon-group">
+            <span>SLAB LOCKED PAGES: 8P ₹10 &middot; 15P ₹19 &middot; 30P ₹35 &middot; 50P ₹59</span>
+            <span class="ribbon-pill">NATURAL HANDWRITING &amp; DIAGRAMS</span>
+            <span>ALL-SUBJECT PROJECTS: ₹15 &ndash; ₹49</span>
+            <span class="ribbon-pill">PRESENTATION DECKS: ₹10 (30+ PAID TEMPLATES)</span>
+            <span>DATA ANALYST DASHBOARD: ₹5</span>
+            <span class="ribbon-pill">FREE ATS RESUME, WORD &amp; PDF EDITORS (20 FONTS)</span>
+            <span>60+ PAGE PDF VIEWER &amp; CROSS-PAGE IMAGE DRAG</span>
+            <span class="ribbon-pill">NEW USER ₹15 FREE TRIAL CREDIT</span>
+            <span>ZERO-STORAGE PRIVACY &middot; RUNS LOCALLY IN BROWSER</span>
+          </div>
+          <div class="ribbon-group" data-marquee-clone="true">
+            <span>SLAB LOCKED PAGES: 8P ₹10 &middot; 15P ₹19 &middot; 30P ₹35 &middot; 50P ₹59</span>
+            <span class="ribbon-pill">NATURAL HANDWRITING &amp; DIAGRAMS</span>
+            <span>ALL-SUBJECT PROJECTS: ₹15 &ndash; ₹49</span>
+            <span class="ribbon-pill">PRESENTATION DECKS: ₹10 (30+ PAID TEMPLATES)</span>
+            <span>DATA ANALYST DASHBOARD: ₹5</span>
+            <span class="ribbon-pill">FREE ATS RESUME, WORD &amp; PDF EDITORS (20 FONTS)</span>
+            <span>60+ PAGE PDF VIEWER &amp; CROSS-PAGE IMAGE DRAG</span>
+            <span class="ribbon-pill">NEW USER ₹15 FREE TRIAL CREDIT</span>
+            <span>ZERO-STORAGE PRIVACY &middot; RUNS LOCALLY IN BROWSER</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLAB OVERVIEW -->
+    <section class="section" id="slabOverview">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Page-Slab Pricing</h2>
+          <a href="handwriting-studio.html" class="btn btn-dark btn-sm">Generate Assignment &rarr;</a>
+        </div>
+
+        <div class="grid-4" id="slabOverviewGrid">
+          <div class="surface-card slab-overview-card is-selected" data-pages="8">
+            <div>
+              <span class="badge badge-dark slab-tier-badge">SLAB A &middot; ₹10</span>
+              <h3 style="margin:14px 0 8px;font-family:'Syne',sans-serif;font-size:20px;">Up to 8 Pages</h3>
+              <p style="margin:0 0 18px;color:#64748b;font-size:13.5px;">Ruled or plain A4 canvas with diagrams/charts and PNG + PDF + Word (.docx) export within strict 8-page cap.</p>
+            </div>
+            <a href="handwriting-studio.html?slab=8" class="btn btn-primary btn-sm">Select 8P &rarr;</a>
+          </div>
+
+          <div class="surface-card slab-overview-card" data-pages="15">
+            <div>
+              <span class="badge badge-dark slab-tier-badge">SLAB B &middot; ₹19</span>
+              <h3 style="margin:14px 0 8px;font-family:'Syne',sans-serif;font-size:20px;">Up to 15 Pages</h3>
+              <p style="margin:0 0 18px;color:#64748b;font-size:13.5px;">Ruled or plain A4 canvas for multi-section assignments, diagrams/charts, and PNG + PDF + Word (.docx) export.</p>
+            </div>
+            <a href="handwriting-studio.html?slab=15" class="btn btn-outline btn-sm">Select 15P &rarr;</a>
+          </div>
+
+          <div class="surface-card slab-overview-card" data-pages="30">
+            <div>
+              <span class="badge badge-dark slab-tier-badge">SLAB C &middot; ₹35</span>
+              <h3 style="margin:14px 0 8px;font-family:'Syne',sans-serif;font-size:20px;">Up to 30 Pages</h3>
+              <p style="margin:0 0 18px;color:#64748b;font-size:13.5px;">Ruled or plain A4 canvas for lab files and unit notes with diagrams/charts and PNG + PDF + Word (.docx) export.</p>
+            </div>
+            <a href="handwriting-studio.html?slab=30" class="btn btn-outline btn-sm">Select 30P &rarr;</a>
+          </div>
+
+          <div class="surface-card slab-overview-card" data-pages="50">
+            <div>
+              <span class="badge badge-dark slab-tier-badge">SLAB D (MAX) &middot; ₹59</span>
+              <h3 style="margin:14px 0 8px;font-family:'Syne',sans-serif;font-size:20px;">Up to 50 Pages</h3>
+              <p style="margin:0 0 18px;color:#64748b;font-size:13.5px;">Hard 50-page max cap on ruled/plain A4 canvas with diagrams/charts and PNG + PDF + Word (.docx) export.</p>
+            </div>
+            <a href="handwriting-studio.html?slab=50" class="btn btn-outline btn-sm">Select 50P &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DARK MEMBER / WALLET STRIP -->
+    <section class="section">
+      <div class="container">
+        <div class="dark-card" style="background:radial-gradient(circle at 86% 24%, rgba(255,71,19,0.22), rgba(12,15,20,0.86) 56%), var(--glass-dark-bg);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;">
+          <div>
+            <span class="badge" style="background:rgba(255,255,255,0.12);color:#fff;">PAY-AS-YOU-GO WALLET</span>
+            <h2 style="margin:12px 0 6px;font-family:'Syne',sans-serif;font-size:24px;">
+              Current Balance: <span class="mono tabular" id="homeStripBalance" style="color:#ff4713;">₹50</span>
+            </h2>
+            <p style="margin:0;color:#94a3b8;font-size:13.5px;">
+              8P ₹10 &middot; 15P ₹19 &middot; 30P ₹35 &middot; 50P ₹59 (Max Cap) &middot; Project ₹15–₹49 &middot; Dashboard ₹5 &middot; Resume, Word &amp; PDF Editors ₹0
+            </p>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a href="wallet.html" class="btn btn-primary">Top-Up Wallet &rarr;</a>
+            <a href="handwriting-studio.html" class="btn btn-outline" style="background:transparent;color:#fff;border-color:rgba(255,255,255,0.25);">Open Studio</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="sharedFooter"></footer>
+
+  <!-- NEW USER TRIAL BONUS MODAL -->
+  <div class="modal-backdrop hidden" id="trialBonusModal" style="position:fixed;inset:0;z-index:95;background:rgba(12,15,20,0.75);backdrop-filter:blur(8px);display:grid;place-items:center;padding:20px;">
+    <div class="surface-card" style="max-width:440px;width:100%;display:flex;flex-direction:column;gap:14px;">
+      <span class="badge badge-vermilion" style="align-self:flex-start;">FREE ₹15 STARTER CREDIT</span>
+      <h2 style="margin:0;font-family:'Syne',sans-serif;font-size:22px;">Claim New-User Trial Bonus</h2>
+      <p style="margin:0;color:#64748b;font-size:13.5px;">
+        Enter your mobile number or email to unlock a one-time ₹15 starter credit (stored locally in <span class="mono">localStorage</span>).
+      </p>
+      <div class="field">
+        <label for="trialContactInput">Mobile Number or Email</label>
+        <input type="text" id="trialContactInput" placeholder="e.g., 9876543210 or student@college.edu" />
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button type="button" class="btn btn-outline btn-sm" id="closeTrialModalBtn">Cancel</button>
+        <button type="button" class="btn btn-primary btn-sm" id="confirmTrialClaimBtn">Unlock ₹15 Credit &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/api-slots.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/home.js"></script>
+</body>
+</html>

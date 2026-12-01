@@ -1,0 +1,365 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pay-As-You-Go Wallet &amp; Rate Card — WORKFLOW.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <style>
+    .wallet-wrap {
+      max-width: 1240px;
+      margin: 26px auto 56px;
+      padding: 0 clamp(20px, 4vw, 48px);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .member-hero {
+      background:
+        radial-gradient(circle at 82% 28%, rgba(255, 71, 19, 0.34), rgba(12, 15, 20, 0.88) 58%),
+        var(--glass-dark-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-dark-border);
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      border-radius: var(--radius-xl);
+      padding: 28px 32px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(260px, 340px);
+      gap: 24px;
+      align-items: center;
+      box-shadow: var(--shadow-dark);
+    }
+
+    .member-pass {
+      background: radial-gradient(circle at 85% 20%, rgba(255, 71, 19, 0.42), rgba(20, 24, 33, 0.95) 65%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      transform: rotate(-1.5deg);
+    }
+
+    .pass-chip {
+      width: 34px;
+      height: 24px;
+      border-radius: 5px;
+      background: linear-gradient(135deg, #facc15, #ca8a04);
+    }
+
+    .stat-tile {
+      background: var(--glass-light-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-light-border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), var(--shadow-soft);
+    }
+
+    .stat-tile.vermilion {
+      background: var(--vermilion);
+      border-color: var(--vermilion);
+      color: #ffffff;
+      box-shadow: 0 14px 30px rgba(255, 71, 19, 0.25);
+    }
+
+    .quick-action-tile {
+      background: var(--glass-light-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-light-border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 180ms ease, transform 200ms var(--ease-out);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .quick-action-tile:hover {
+      border-color: var(--vermilion);
+      transform: translateY(-2px);
+    }
+
+    .circle-orange {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--vermilion);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .pack-list {
+      margin: 10px 0 16px;
+      padding-left: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13px;
+      color: #475569;
+    }
+
+    .pack-list li::before {
+      content: "✓ ";
+      color: var(--vermilion);
+      font-weight: 800;
+    }
+
+    .dark-pack-list {
+      color: #cbd5e1;
+    }
+
+    .tx-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-light);
+      font-size: 13px;
+    }
+
+    @media (max-width: 860px) {
+      .member-hero {
+        grid-template-columns: 1fr;
+      }
+      .member-pass {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header id="sharedNavbar"></header>
+
+  <main class="wallet-wrap">
+    <!-- DARK MEMBER / WALLET BANNER -->
+    <section class="member-hero">
+      <div>
+        <span class="badge" style="background:rgba(255,255,255,0.12);color:#fff;">&bull; MY WORKFLOW PASS</span>
+        <h1 style="margin:12px 0 6px;font-family:'Syne',sans-serif;font-size:clamp(1.7rem,3vw,2.4rem);">
+          Pay-As-You-Go Wallet
+        </h1>
+        <p style="margin:0 0 18px;color:#94a3b8;font-size:13.5px;">
+          Zero-storage local wallet &middot; Instant unlocks for Handwriting Slabs (8P–50P), Project Maker (₹15–₹49), and Data Analyst Dashboards (₹5).
+        </p>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <a href="checkout.html" class="btn btn-primary btn-sm">Top-Up in Checkout &rarr;</a>
+          <a href="#topupPacks" class="btn btn-outline btn-sm" style="background:transparent;color:#fff;border-color:rgba(255,255,255,0.25);">Compare Packs</a>
+          <a href="handwriting-studio.html" class="btn btn-outline btn-sm" style="background:transparent;color:#fff;border-color:rgba(255,255,255,0.25);">Open Handwriting Studio</a>
+        </div>
+      </div>
+
+      <!-- Metallic Member Card Visual -->
+      <div class="member-pass">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="font-family:'Syne',sans-serif;font-size:15px;">WORKFLOW.</strong>
+          <span class="badge" style="background:rgba(255,255,255,0.14);color:#fff;">MEMBER</span>
+        </div>
+        <div class="pass-chip"></div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;">
+          <div>
+            <div style="font-size:10px;color:#cbd5e1;text-transform:uppercase;">Available Balance</div>
+            <div class="mono tabular" id="walletCardBalance" style="font-size:24px;font-weight:800;">₹50</div>
+          </div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#cbd5e1;">ZERO EXPIRY</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-COLUMN METRIC STRIP -->
+    <section class="grid-3">
+      <div class="stat-tile">
+        <span class="mono" style="font-size:10.5px;color:#64748b;text-transform:uppercase;">Handwriting Slabs</span>
+        <strong style="font-size:19px;">8P &middot; 15P &middot; 30P &middot; 50P</strong>
+        <span style="font-size:12px;color:#64748b;">₹10 to ₹59 &middot; PNG / PDF / Word</span>
+      </div>
+      <div class="stat-tile">
+        <span class="mono" style="font-size:10.5px;color:#64748b;text-transform:uppercase;">Current Balance</span>
+        <strong class="mono tabular" id="walletPageBalance" style="font-size:24px;">₹50</strong>
+        <span style="font-size:12px;color:#64748b;">Synced in browser localStorage</span>
+      </div>
+      <a href="slides-builder.html" class="stat-tile vermilion">
+        <span class="mono" style="font-size:10.5px;opacity:0.92;text-transform:uppercase;">All Studios Live</span>
+        <strong style="font-size:16.5px;">Notes ₹10 &middot; Project ₹15 &middot; Slides ₹10 &middot; Dash ₹5 &rarr;</strong>
+      </a>
+    </section>
+
+    <!-- 4-COLUMN QUICK-ACTION STRIP -->
+    <section class="grid-4">
+      <a href="#topupPacks" class="quick-action-tile">
+        <div>
+          <strong style="display:block;font-size:13.5px;">Top-Up Packs</strong>
+          <span style="font-size:11.5px;color:#64748b;">₹20, ₹50 (+₹5), ₹99 (+₹16)</span>
+        </div>
+        <span class="circle-orange">&rarr;</span>
+      </a>
+      <a href="handwriting-studio.html" class="quick-action-tile">
+        <div>
+          <strong style="display:block;font-size:13.5px;">Handwriting Studio</strong>
+          <span style="font-size:11.5px;color:#64748b;">8P–50P Slabs</span>
+        </div>
+        <span class="circle-orange">&rarr;</span>
+      </a>
+      <a href="project-builder.html" class="quick-action-tile">
+        <div>
+          <strong style="display:block;font-size:13.5px;">Project Maker</strong>
+          <span style="font-size:11.5px;color:#64748b;">₹15–₹49 All-Subject</span>
+        </div>
+        <span class="circle-orange">&rarr;</span>
+      </a>
+      <button type="button" class="quick-action-tile" id="resetLocalWalletBtn">
+        <div>
+          <strong style="display:block;font-size:13.5px;">Reset Demo ₹50</strong>
+          <span style="font-size:11.5px;color:#64748b;">Restore local test balance</span>
+        </div>
+        <span class="circle-orange">&#8635;</span>
+      </button>
+    </section>
+
+    <!-- STUDIO RATE CARD (ZERO EXPIRY · PAY PER USE) -->
+    <section>
+      <div class="section-head">
+        <h2 class="section-title">Studio Rate Card (Zero Expiry &middot; Pay Per Use)</h2>
+        <span class="badge badge-dark">TRANSPARENT PRICING</span>
+      </div>
+      <div class="grid-4">
+        <div class="surface-card" style="padding:20px;">
+          <span class="badge badge-vermilion">₹10 / ₹19 / ₹35 / ₹59</span>
+          <h3 style="margin:10px 0 6px;font-family:'Syne',sans-serif;font-size:16.5px;">Same-Handwriting Notes</h3>
+          <p style="margin:0;color:#64748b;font-size:12.5px;">8, 15, 30, or 50 pages max, diagrams &amp; charts, PNG + PDF + Word (.docx) export.</p>
+        </div>
+
+        <div class="surface-card" style="padding:20px;">
+          <span class="badge badge-dark">₹15 / ₹29 / ₹49</span>
+          <h3 style="margin:10px 0 6px;font-family:'Syne',sans-serif;font-size:16.5px;">All-Subject Project Maker</h3>
+          <p style="margin:0;color:#64748b;font-size:12.5px;">CS/IT, MBA/Finance, Engineering, Science/Arts, visual flowcharts, Word (.docx) &amp; .zip bundle.</p>
+        </div>
+
+        <div class="surface-card" style="padding:20px;">
+          <span class="badge badge-dark">₹5 / DASHBOARD</span>
+          <h3 style="margin:10px 0 6px;font-family:'Syne',sans-serif;font-size:16.5px;">Data Analyst Dashboard</h3>
+          <p style="margin:0;color:#64748b;font-size:12.5px;">CSV/KPI variance analytics, interactive filters &amp; charts, standalone .html download.</p>
+        </div>
+
+        <div class="surface-card" style="padding:20px;">
+          <span class="badge">₹0 FOREVER</span>
+          <h3 style="margin:10px 0 6px;font-family:'Syne',sans-serif;font-size:16.5px;">Free Browser Suite</h3>
+          <p style="margin:0;color:#64748b;font-size:12.5px;">ATS Resume Builder, Browser Word Editor (.docx), and Interactive PDF Editor (20 fonts + diagrams).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW USER TRIAL BONUS (₹15 STARTER CREDIT) -->
+    <section class="surface-card" id="walletTrialCard" style="border-color:#0c0f14;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;">
+      <div>
+        <span class="badge badge-vermilion">FREE STARTER TRIAL</span>
+        <h2 style="margin:8px 0 4px;font-family:'Syne',sans-serif;font-size:19px;">Claim Free New-User Trial Bonus (₹15)</h2>
+        <p style="margin:0;color:#64748b;font-size:13px;">Enter a mobile number or email to unlock a one-time ₹15 starter credit for Handwriting Notes, Project Maker, or Dashboards.</p>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+        <input type="text" id="walletTrialInput" placeholder="Mobile or Email" style="padding:9px 12px;border:1px solid var(--border-light);border-radius:8px;font-size:13px;min-width:210px;" />
+        <button type="button" class="btn btn-primary btn-sm" id="walletTrialClaimBtn">Claim ₹15 Free &rarr;</button>
+      </div>
+    </section>
+
+    <!-- TOP-UP PACK CARDS (₹20 / ₹50 + ₹5 / ₹99 + ₹16) -->
+    <section id="topupPacks" class="grid-3">
+      <!-- Starter Pack ₹20 -->
+      <div class="surface-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <span class="badge">STARTER PACK</span>
+          <h2 class="mono tabular" style="margin:10px 0 2px;font-size:30px;">₹20</h2>
+          <div style="font-size:12px;color:#64748b;font-weight:600;">₹20 Instant Credit</div>
+          <ul class="pack-list">
+            <li>2&times; 8-Page Handwriting Assignments</li>
+            <li>OR 1&times; Mini Project (₹15) + 1&times; Dashboard (₹5)</li>
+            <li>PNG + PDF + Word (.docx) Exports</li>
+            <li>Zero Expiry</li>
+          </ul>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="checkout.html?pack=starter" class="btn btn-dark btn-sm" style="flex:1;justify-content:center;">Checkout ₹20 &rarr;</a>
+          <button type="button" class="btn btn-outline btn-sm topup-pack-btn" data-amount="20" data-bonus="0">Demo +₹20</button>
+        </div>
+      </div>
+
+      <!-- Most Popular ₹50 (+₹5 Bonus = ₹55 Credit) -->
+      <div class="surface-card" style="border:2px solid #0c0f14;display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <span class="badge badge-vermilion">MOST POPULAR &middot; +₹5 BONUS</span>
+          <h2 class="mono tabular" style="margin:10px 0 2px;font-size:30px;">₹50 <span style="font-size:14px;color:#ff4713;">= ₹55 Credit</span></h2>
+          <div style="font-size:12px;color:#64748b;font-weight:600;">Includes ₹5 Free Bonus Credit</div>
+          <ul class="pack-list">
+            <li>1&times; 30-Page Handwriting Pack + 1&times; Mini Project</li>
+            <li>OR 1&times; Full Capstone / OJT Project (₹49)</li>
+            <li>OR 11&times; Data Analyst Dashboards</li>
+            <li>Priority Multi-Page Export</li>
+          </ul>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="checkout.html?pack=popular" class="btn btn-primary btn-sm" style="flex:1;justify-content:center;">Checkout ₹50 &rarr; ₹55</a>
+          <button type="button" class="btn btn-outline btn-sm topup-pack-btn" data-amount="50" data-bonus="5">Demo</button>
+        </div>
+      </div>
+
+      <!-- Semester Pack ₹99 (+₹16 Bonus = ₹115 Credit) -->
+      <div class="dark-card" style="padding:28px;display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <span class="badge badge-vermilion">SEMESTER PACK &middot; +₹16 BONUS</span>
+          <h2 class="mono tabular" style="margin:10px 0 2px;font-size:30px;">₹99 <span style="font-size:14px;color:#ff8b5e;">= ₹115 Credit</span></h2>
+          <div style="font-size:12px;color:#94a3b8;font-weight:600;">Includes ₹16 Free Bonus Credit</div>
+          <ul class="pack-list dark-pack-list">
+            <li>1&times; 50-Page Max Handwriting (₹59) + 1&times; Standard Project (₹29) + 5&times; Dashboards</li>
+            <li>Full Semester Assignment &amp; Project Coverage</li>
+            <li>Instant Local Balance Top-Up</li>
+          </ul>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <a href="checkout.html?pack=semester" class="btn btn-primary btn-sm" style="flex:1;justify-content:center;white-space:nowrap;">Checkout ₹99 &rarr; ₹115</a>
+          <button type="button" class="btn btn-sm topup-pack-btn" data-amount="99" data-bonus="16" style="color:#0c0f14;background:#f7f6f2;border:1px solid rgba(255,255,255,0.2);white-space:nowrap;">Add ₹115 Credit</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECENT LOCAL ACTIVITY -->
+    <section class="surface-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h2 style="margin:0;font-family:'Syne',sans-serif;font-size:17px;">Recent Local Activity</h2>
+        <span class="badge">BROWSER SESSION LOG</span>
+      </div>
+      <div id="walletTxList" style="display:flex;flex-direction:column;gap:8px;">
+        <div style="color:#64748b;font-size:13px;">No transactions recorded yet.</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/api-slots.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/wallet.js"></script>
+</body>
+</html>

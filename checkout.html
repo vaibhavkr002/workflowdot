@@ -1,0 +1,310 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — WORKFLOW. Instant Local Wallet Top-Up</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="stylesheet" href="assets/css/checkout.css" />
+</head>
+<body>
+  <header id="sharedNavbar"></header>
+
+  <main class="container checkout-shell">
+    <div class="checkout-hero">
+      <div>
+        <span class="badge badge-vermilion">SECURE CHECKOUT &middot; ZERO SERVER STORAGE</span>
+        <h1 class="checkout-title">Wallet Top-Up Checkout</h1>
+        <p style="margin:0;color:#64748b;font-size:13.5px;">
+          Select a top-up pack, pick your preferred payment method, and credit your local wallet instantly.
+        </p>
+      </div>
+      <a href="wallet.html" class="btn btn-outline btn-sm">&larr; Back to Wallet</a>
+    </div>
+
+    <div class="checkout-grid">
+      <!-- LEFT COLUMN: PACKS, OPTIONAL BUYER INFO, PAYMENT METHODS & RECEIPT -->
+      <div class="checkout-col">
+        <div id="checkoutFormWrap" class="checkout-col">
+          <!-- 1. Pack Selection -->
+          <section class="surface-card" style="display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+              <h2 style="margin:0;font-family:'Syne',sans-serif;font-size:17px;">1. Select Top-Up Pack</h2>
+              <span class="badge">ZERO EXPIRY CREDITS</span>
+            </div>
+
+            <div class="pack-selector-grid" id="packSelectorGrid">
+              <button type="button" class="pack-option" data-pack="starter">
+                <span class="badge">STARTER</span>
+                <div class="pack-price-row">
+                  <span class="pack-price">₹20</span>
+                  <span class="pack-bonus-pill">₹20 Credit</span>
+                </div>
+                <div style="font-size:11.5px;color:#475569;line-height:1.4;">
+                  2&times; 8P Notes or 1&times; Mini Project (₹15) + 1&times; Dashboard (₹5)
+                </div>
+              </button>
+
+              <button type="button" class="pack-option is-active" data-pack="popular">
+                <span class="badge badge-vermilion">MOST POPULAR</span>
+                <div class="pack-price-row">
+                  <span class="pack-price">₹50</span>
+                  <span class="pack-bonus-pill">+₹5 Bonus</span>
+                </div>
+                <div style="font-size:11.5px;color:#475569;line-height:1.4;">
+                  ₹55 Total Credit &middot; 1&times; 30P Notes + 1&times; Mini Project or Capstone
+                </div>
+              </button>
+
+              <button type="button" class="pack-option" data-pack="semester">
+                <span class="badge badge-dark">SEMESTER</span>
+                <div class="pack-price-row">
+                  <span class="pack-price">₹99</span>
+                  <span class="pack-bonus-pill">+₹16 Bonus</span>
+                </div>
+                <div style="font-size:11.5px;color:#475569;line-height:1.4;">
+                  ₹115 Total Credit &middot; 50P Notes + Standard Project + 5&times; Dashboards
+                </div>
+              </button>
+            </div>
+          </section>
+
+          <!-- 2. Optional Buyer Details -->
+          <section class="surface-card" style="display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+              <h2 style="margin:0;font-family:'Syne',sans-serif;font-size:17px;">2. Receipt Details</h2>
+              <span class="badge">OPTIONAL &mdash; LEAVE BLANK TO SKIP</span>
+            </div>
+
+            <div class="field-row-2">
+              <div class="checkout-field">
+                <label for="buyerNameInput">Buyer Name <span class="opt-tag">Optional</span></label>
+                <input type="text" id="buyerNameInput" class="checkout-input" placeholder="e.g. Aarav Sharma" />
+              </div>
+              <div class="checkout-field">
+                <label for="buyerContactInput">Email / UPI Receipt ID <span class="opt-tag">Optional</span></label>
+                <input type="text" id="buyerContactInput" class="checkout-input" placeholder="e.g. aarav@upi or email" />
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. Payment Method (Razorpay Standard Checkout) -->
+          <section class="surface-card" style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+              <h2 style="margin:0;font-family:'Syne',sans-serif;font-size:17px;">3. Payment Method (Razorpay)</h2>
+              <span class="mono" style="font-size:11px;color:#64748b;">// [API_SLOT: /api/razorpay/*]</span>
+            </div>
+
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+              <span class="badge badge-dark">RAZORPAY STANDARD</span>
+              <span class="badge">UPI</span>
+              <span class="badge">GPay</span>
+              <span class="badge">PhonePe</span>
+              <span class="badge">Cards</span>
+              <span class="badge">NetBanking</span>
+            </div>
+
+            <div class="method-tabs" role="tablist" aria-label="Payment Methods">
+              <button type="button" class="method-tab is-active" data-method="UPI">
+                <span>UPI / QR</span>
+                <span class="sub">GPay, PhonePe, Paytm</span>
+              </button>
+              <button type="button" class="method-tab" data-method="Card">
+                <span>Debit / Credit Card</span>
+                <span class="sub">Visa, Mastercard, RuPay</span>
+              </button>
+              <button type="button" class="method-tab" data-method="NetBanking">
+                <span>NetBanking</span>
+                <span class="sub">SBI, HDFC, ICICI, Axis</span>
+              </button>
+            </div>
+
+            <!-- UPI Panel -->
+            <div id="panelUPI" class="method-panel">
+              <div class="upi-qr-row">
+                <div class="upi-qr-box" aria-label="Sample UPI QR">
+                  <svg viewBox="0 0 36 36" width="72" height="72" fill="#0c0f14">
+                    <rect x="2" y="2" width="10" height="10" rx="1.5" />
+                    <rect x="4" y="4" width="6" height="6" fill="#fff" />
+                    <rect x="5.5" y="5.5" width="3" height="3" />
+                    <rect x="24" y="2" width="10" height="10" rx="1.5" />
+                    <rect x="26" y="4" width="6" height="6" fill="#fff" />
+                    <rect x="27.5" y="5.5" width="3" height="3" />
+                    <rect x="2" y="24" width="10" height="10" rx="1.5" />
+                    <rect x="4" y="26" width="6" height="6" fill="#fff" />
+                    <rect x="5.5" y="27.5" width="3" height="3" />
+                    <rect x="15" y="4" width="3" height="3" />
+                    <rect x="19" y="8" width="3" height="3" />
+                    <rect x="15" y="14" width="6" height="6" fill="#ff4713" />
+                    <rect x="24" y="16" width="4" height="4" />
+                    <rect x="15" y="24" width="4" height="4" />
+                    <rect x="22" y="24" width="5" height="5" />
+                    <rect x="29" y="28" width="5" height="5" />
+                  </svg>
+                </div>
+                <div style="flex:1;min-width:210px;display:flex;flex-direction:column;gap:8px;">
+                  <div class="checkout-field">
+                    <label for="upiIdInput">UPI ID <span class="opt-tag">Optional for local test</span></label>
+                    <input type="text" id="upiIdInput" class="checkout-input" placeholder="username@okaxis / @ybl" />
+                  </div>
+                  <div style="font-size:11.5px;color:#64748b;">
+                    Scan QR or enter your UPI ID. Instant local credit applies immediately for testing.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Panel -->
+            <div id="panelCard" class="method-panel" hidden>
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <div class="checkout-field">
+                  <label for="cardNumberInput">Card Number</label>
+                  <input type="text" id="cardNumberInput" class="checkout-input mono" placeholder="4532 •••• •••• 8891" maxlength="19" />
+                </div>
+                <div class="field-row-2">
+                  <div class="checkout-field">
+                    <label for="cardExpiryInput">Expiry (MM/YY)</label>
+                    <input type="text" id="cardExpiryInput" class="checkout-input mono" placeholder="08/29" maxlength="5" />
+                  </div>
+                  <div class="checkout-field">
+                    <label for="cardCvvInput">CVV</label>
+                    <input type="password" id="cardCvvInput" class="checkout-input mono" placeholder="•••" maxlength="4" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- NetBanking Panel -->
+            <div id="panelNetBanking" class="method-panel" hidden>
+              <div class="checkout-field">
+                <label for="netBankSelect">Select Your Bank</label>
+                <select id="netBankSelect" class="checkout-select">
+                  <option value="HDFC Bank">HDFC Bank</option>
+                  <option value="State Bank of India">State Bank of India (SBI)</option>
+                  <option value="ICICI Bank">ICICI Bank</option>
+                  <option value="Axis Bank">Axis Bank</option>
+                  <option value="Kotak Mahindra Bank">Kotak Mahindra Bank</option>
+                </select>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Confirmed Receipt View -->
+        <section id="receiptCard" class="surface-card receipt-card" aria-live="polite">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+            <div>
+              <span class="badge" style="background:#dcfce7;color:#166534;">PAYMENT CONFIRMED &middot; LOCAL WALLET CREDITED</span>
+              <h2 style="margin:10px 0 4px;font-family:'Syne',sans-serif;font-size:21px;">Top-Up Receipt</h2>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="anotherTopupBtn">+ Another Top-Up</button>
+          </div>
+
+          <div class="receipt-grid">
+            <div class="receipt-kv">
+              <span class="k">Order ID</span>
+              <strong class="v" id="recOrderId">—</strong>
+            </div>
+            <div class="receipt-kv">
+              <span class="k">Payment Ref</span>
+              <strong class="v" id="recPayRef">—</strong>
+            </div>
+            <div class="receipt-kv">
+              <span class="k">Amount Paid</span>
+              <strong class="v" id="recPaid">—</strong>
+            </div>
+            <div class="receipt-kv">
+              <span class="k">Bonus Credit</span>
+              <strong class="v" style="color:#ff4713;" id="recBonusCredit">—</strong>
+            </div>
+            <div class="receipt-kv">
+              <span class="k">Total Wallet Credit Added</span>
+              <strong class="v" style="color:#16a34a;" id="recTotalCredit">—</strong>
+            </div>
+            <div class="receipt-kv">
+              <span class="k">Updated Wallet Balance</span>
+              <strong class="v" id="recNewBalance">—</strong>
+            </div>
+            <div class="receipt-kv">
+              <span class="k">Method</span>
+              <strong class="v" id="recMethod">—</strong>
+            </div>
+            <div class="receipt-kv">
+              <span class="k">Timestamp</span>
+              <strong class="v" id="recTimestamp">—</strong>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="handwriting-studio.html" class="btn btn-primary">Start Building in Studio &rarr;</a>
+            <a href="wallet.html" class="btn btn-dark">Go to Wallet</a>
+            <a href="project-builder.html" class="btn btn-outline btn-sm">Project Maker</a>
+            <a href="slides-builder.html" class="btn btn-outline btn-sm">Slides Builder</a>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: STICKY ORDER SUMMARY -->
+      <aside class="dark-card summary-sticky">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="badge badge-vermilion" id="sumPackBadge">MOST POPULAR &middot; +₹5 BONUS</span>
+          <span class="mono" style="font-size:11px;color:#94a3b8;">INSTANT CREDIT</span>
+        </div>
+
+        <div>
+          <div style="font-size:11.5px;color:#94a3b8;text-transform:uppercase;letter-spacing:0.06em;">Order Summary</div>
+          <h2 id="sumPackName" style="margin:4px 0 0;font-family:'Syne',sans-serif;font-size:20px;">Most Popular Pack</h2>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="summary-line">
+            <span>Base Amount</span>
+            <strong class="mono" id="sumBaseAmount">₹50</strong>
+          </div>
+          <div class="summary-line">
+            <span>Bonus Credit</span>
+            <strong class="mono" style="color:#ff8b5e;" id="sumBonusAmount">+₹5</strong>
+          </div>
+          <div class="summary-line total">
+            <span>Total Wallet Credit</span>
+            <strong class="mono" style="color:#4ade80;" id="sumTotalCredit">₹55</strong>
+          </div>
+        </div>
+
+        <div class="summary-balance-box">
+          <div>
+            <div style="color:#94a3b8;font-size:10.5px;">Current Balance</div>
+            <strong class="mono" id="sumBalBefore" style="font-size:15px;">₹50</strong>
+          </div>
+          <span style="color:#ff4713;font-weight:800;">&rarr;</span>
+          <div style="text-align:right;">
+            <div style="color:#94a3b8;font-size:10.5px;">After Top-Up</div>
+            <strong class="mono" id="sumBalAfter" style="font-size:15px;color:#4ade80;">₹105</strong>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="completePayBtn" style="width:100%;justify-content:center;padding:13px 18px;">
+          Pay ₹50 with Razorpay &rarr;
+        </button>
+
+        <div class="trust-pills">
+          <span>&#10003; Secured by Razorpay Standard Checkout (INR)</span>
+          <span>&#10003; Zero Server Storage &middot; Instant Local Wallet Credit</span>
+          <span>&#10003; Credits Never Expire</span>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
+  <script src="assets/js/api-slots.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/checkout.js"></script>
+</body>
+</html>

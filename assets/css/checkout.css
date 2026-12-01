@@ -1,0 +1,311 @@
+﻿/* ==========================================================================
+   WORKFLOW. — Checkout Page Styles
+   ========================================================================== */
+
+.checkout-shell {
+  padding: 28px 0 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.checkout-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.checkout-title {
+  margin: 8px 0 4px;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  line-height: 1.1;
+}
+
+.checkout-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.9fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.checkout-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.pack-selector-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pack-option {
+  text-align: left;
+  background: var(--glass-light-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1.5px solid var(--glass-light-border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.pack-option:hover {
+  transform: translateY(-2px);
+  border-color: rgba(12, 15, 20, 0.35);
+}
+
+.pack-option.is-active {
+  border-color: var(--vermilion);
+  box-shadow: 0 12px 26px rgba(255, 71, 19, 0.14);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.pack-price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pack-price {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--bg-obsidian);
+}
+
+.pack-bonus-pill {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(255, 71, 19, 0.12);
+  color: var(--vermilion);
+}
+
+.field-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.checkout-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.checkout-field label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--bg-obsidian);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.checkout-field label span.opt-tag {
+  font-weight: 500;
+  font-size: 11px;
+  color: #64748b;
+}
+
+.checkout-input,
+.checkout-select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-light);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--bg-obsidian);
+  font-size: 13.5px;
+  font-family: inherit;
+}
+
+.checkout-input:focus,
+.checkout-select:focus {
+  outline: none;
+  border-color: var(--vermilion);
+  box-shadow: 0 0 0 3px rgba(255, 71, 19, 0.12);
+}
+
+.method-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.method-tab {
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-light);
+  background: rgba(255, 255, 255, 0.72);
+  font-weight: 700;
+  font-size: 12.5px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.method-tab span.sub {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.method-tab.is-active {
+  background: var(--bg-obsidian);
+  color: #ffffff;
+  border-color: var(--bg-obsidian);
+}
+
+.method-tab.is-active span.sub {
+  color: #cbd5e1;
+}
+
+.method-panel {
+  margin-top: 14px;
+  padding: 16px;
+  border-radius: 12px;
+  background: rgba(247, 246, 242, 0.75);
+  border: 1px solid var(--border-light);
+}
+
+.upi-qr-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.upi-qr-box {
+  width: 92px;
+  height: 92px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  padding: 8px;
+}
+
+/* Sticky Order Summary Card */
+.summary-sticky {
+  position: sticky;
+  top: 86px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.summary-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13.5px;
+  color: #cbd5e1;
+}
+
+.summary-line.total {
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.summary-balance-box {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.trust-pills {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 11.5px;
+  color: #94a3b8;
+}
+
+/* Confirmed Receipt View */
+.receipt-card {
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+  border: 2px solid #16a34a;
+}
+
+.receipt-card.is-visible {
+  display: flex;
+}
+
+.receipt-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 14px;
+  border-radius: 10px;
+  background: rgba(247, 246, 242, 0.8);
+  border: 1px solid var(--border-light);
+}
+
+.receipt-kv {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.receipt-kv span.k {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+  font-family: var(--font-mono);
+}
+
+.receipt-kv strong.v {
+  font-size: 13.5px;
+  color: var(--bg-obsidian);
+  font-family: var(--font-mono);
+}
+
+@media (max-width: 960px) {
+  .checkout-grid {
+    grid-template-columns: 1fr;
+  }
+  .summary-sticky {
+    position: static;
+  }
+}
+
+@media (max-width: 680px) {
+  .pack-selector-grid,
+  .field-row-2,
+  .method-tabs,
+  .receipt-grid {
+    grid-template-columns: 1fr;
+  }
+}

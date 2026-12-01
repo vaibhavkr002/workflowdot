@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Deterministic Browser PDF Editor — WORKFLOW.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Dancing+Script:wght@600;700&family=Fira+Code:wght@400;600;700&family=Indie+Flower&family=Inter:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,700;1,400&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Montserrat:ital,wght@0,400;0,700;1,400&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,400;0,700;1,400&family=Poppins:ital,wght@0,400;0,700;1,400&family=Roboto:ital,wght@0,400;0,700;1,400&family=Shadows+Into+Light&family=Source+Code+Pro:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@600;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <style>
+    .pdf-wrap {
+      max-width: 1360px;
+      margin: 26px auto 56px;
+      padding: 0 clamp(20px, 4vw, 48px);
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .editor-shell {
+      background: var(--glass-light-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-light-border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .editor-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .tool-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .tool-btn {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-canvas);
+      color: var(--text-dark);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 160ms ease;
+    }
+
+    .tool-btn:hover:not(:disabled) {
+      border-color: var(--text-dark);
+    }
+
+    .tool-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .tool-btn.active {
+      background: var(--bg-obsidian);
+      color: #ffffff;
+      border-color: var(--bg-obsidian);
+    }
+
+    .tool-btn.vermilion {
+      background: var(--vermilion);
+      color: #ffffff;
+      border-color: var(--vermilion);
+    }
+
+    .inspector-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-light);
+      font-size: 12px;
+    }
+
+    .inspector-bar input[type="text"],
+    .inspector-bar input[type="number"],
+    .inspector-bar select {
+      padding: 5px 9px;
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      font-size: 12px;
+      background: #ffffff;
+    }
+
+    .editor-stage {
+      background: #0c0f14;
+      border-radius: var(--radius-md);
+      padding: 24px;
+      min-height: 540px;
+      max-height: 760px;
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .page-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      width: 100%;
+    }
+
+    .page-stage-box {
+      position: relative;
+      display: block;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
+      background: #ffffff;
+      user-select: none;
+      flex-shrink: 0;
+      transition: outline 120ms ease, box-shadow 120ms ease;
+    }
+
+    .page-stage-box.drop-target {
+      outline: 3px solid var(--vermilion);
+      box-shadow: 0 0 0 6px rgba(255, 71, 19, 0.25), 0 22px 54px rgba(0, 0, 0, 0.55);
+    }
+
+    .page-stage-box canvas.pdf-base-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .page-stage-box canvas.pdf-overlay-canvas {
+      position: absolute;
+      inset: 0;
+      cursor: crosshair;
+    }
+
+    .page-corner-badge {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      z-index: 5;
+      pointer-events: none;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(12, 15, 20, 0.72);
+      color: #ffffff;
+    }
+
+    .text-hit-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .pdf-text-hit {
+      position: absolute;
+      pointer-events: auto;
+      border: 1px dashed rgba(255, 71, 19, 0.55);
+      background: rgba(255, 71, 19, 0.08);
+      cursor: text;
+      border-radius: 2px;
+      transition: background 120ms ease;
+    }
+
+    .pdf-text-hit:hover {
+      background: rgba(255, 71, 19, 0.22);
+    }
+  </style>
+</head>
+<body>
+  <header id="sharedNavbar"></header>
+
+  <main class="pdf-wrap">
+    <section class="dark-card" style="display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;">
+      <div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <span class="badge badge-vermilion">2 FREE PDFs &middot; THEN ₹2 / PDF &middot; ZERO AI</span>
+          <span class="badge" id="pdfFreeUsageBadge" style="background:rgba(255,255,255,0.14);color:#fff;">2 Free PDFs Remaining</span>
+        </div>
+        <h1 style="margin:10px 0 6px;font-family:'Syne',sans-serif;font-size:28px;">Deterministic Browser PDF Editor</h1>
+        <p style="margin:0;color:#94a3b8;font-size:14px;">
+          Edit existing PDF words &amp; sentences with deterministic font matching, add diagrams, arrows, shapes, pen sketches, and images—first 2 PDFs free, then ₹2 per PDF.
+        </p>
+      </div>
+      <a href="pdf-tools.html" class="btn btn-primary btn-sm">Switch to PDF Tools &rarr;</a>
+    </section>
+
+    <div id="pdfLowBalAlert" style="display:none;padding:12px 16px;border-radius:12px;background:rgba(255,71,19,0.1);border:1px solid var(--vermilion);justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+      <span id="pdfLowBalMsg" style="font-size:13px;font-weight:700;color:#0c0f14;">Insufficient wallet balance (₹2 required per PDF after 2 free uses).</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="checkout.html" class="btn btn-primary btn-sm">Top-Up in Checkout &rarr;</a>
+        <a href="wallet.html" class="btn btn-dark btn-sm">Open Wallet</a>
+      </div>
+    </div>
+
+    <section class="editor-shell">
+      <!-- Row 1: File, Navigation, History, Export -->
+      <div class="editor-toolbar">
+        <div class="tool-group">
+          <label class="btn btn-primary btn-sm" for="editorPdfInput" style="cursor:pointer;">
+            Upload PDF to Edit
+            <input type="file" id="editorPdfInput" accept="application/pdf" hidden />
+          </label>
+          <span class="mono" id="editorFileName" style="font-size:12px;color:#64748b;">No PDF loaded</span>
+        </div>
+
+        <div class="tool-group">
+          <button type="button" class="tool-btn" id="edUndoBtn" disabled>Undo</button>
+          <button type="button" class="tool-btn" id="edRedoBtn" disabled>Redo</button>
+          <button type="button" class="tool-btn" id="edPrevPageBtn" disabled>&larr; Prev</button>
+          <span class="mono" id="edPageCounter" style="font-size:12px;min-width:86px;text-align:center;">Page 0 / 0</span>
+          <button type="button" class="tool-btn" id="edNextPageBtn" disabled>Next &rarr;</button>
+          <button type="button" class="tool-btn" id="edZoomOutBtn">-</button>
+          <span class="mono" id="edZoomVal" style="font-size:12px;">100%</span>
+          <button type="button" class="tool-btn" id="edZoomInBtn">+</button>
+        </div>
+
+        <button type="button" class="btn btn-dark btn-sm" id="edExportPdfBtn" disabled>
+          Download Edited PDF &rarr;
+        </button>
+      </div>
+
+      <!-- Row 2: Manual Drawing & Editing Tools -->
+      <div class="editor-toolbar" style="padding-bottom:8px;">
+        <div class="tool-group" id="edModeGroup">
+          <button type="button" class="tool-btn active" data-tool="select">Select / Move</button>
+          <button type="button" class="tool-btn" data-tool="edit_text">Edit PDF Text</button>
+          <button type="button" class="tool-btn" data-tool="add_text">+ Add Text</button>
+          <button type="button" class="tool-btn" data-tool="diagram_box">+ Diagram Box</button>
+          <button type="button" class="tool-btn" data-tool="arrow">+ Arrow</button>
+          <button type="button" class="tool-btn" data-tool="circle">+ Circle</button>
+          <button type="button" class="tool-btn" data-tool="highlight">Highlighter</button>
+          <button type="button" class="tool-btn" data-tool="pen">Pen Sketch</button>
+          <label class="tool-btn" for="edInsertImgInput" style="cursor:pointer;">
+            + Insert Image
+            <input type="file" id="edInsertImgInput" accept="image/png, image/jpeg" hidden />
+          </label>
+        </div>
+      </div>
+
+      <!-- Row 3: Deterministic Font, Alignment, Patch & Layer Inspector -->
+      <div class="inspector-bar" id="edInspectorBar">
+        <input type="text" id="inspTextInput" placeholder="Select an object or click PDF text to edit..." style="flex:1;min-width:170px;" disabled />
+
+        <select id="inspFontSelect" disabled title="Font Family">
+          <optgroup label="Sans-Serif">
+            <option value='"Inter", Arial, sans-serif'>Inter</option>
+            <option value='"Plus Jakarta Sans", Arial, sans-serif'>Plus Jakarta Sans</option>
+            <option value='"Poppins", Arial, sans-serif'>Poppins</option>
+            <option value='"Roboto", Arial, sans-serif'>Roboto</option>
+            <option value='"Montserrat", Arial, sans-serif'>Montserrat</option>
+            <option value='Arial, sans-serif'>Arial</option>
+          </optgroup>
+          <optgroup label="Serif">
+            <option value='"Libre Baskerville", Georgia, serif'>Libre Baskerville</option>
+            <option value='"Merriweather", Georgia, serif'>Merriweather</option>
+            <option value='"Playfair Display", Georgia, serif'>Playfair Display</option>
+            <option value='"Lora", Georgia, serif'>Lora</option>
+            <option value='"Times New Roman", Times, serif'>Times New Roman</option>
+          </optgroup>
+          <optgroup label="Monospace">
+            <option value='"JetBrains Mono", monospace'>JetBrains Mono</option>
+            <option value='"Fira Code", monospace'>Fira Code</option>
+            <option value='"Source Code Pro", monospace'>Source Code Pro</option>
+            <option value='"Courier New", Courier, monospace'>Courier New</option>
+          </optgroup>
+          <optgroup label="Handwritten">
+            <option value='"Caveat", cursive'>Caveat</option>
+            <option value='"Patrick Hand", cursive'>Patrick Hand</option>
+            <option value='"Shadows Into Light", cursive'>Shadows Into Light</option>
+            <option value='"Dancing Script", cursive'>Dancing Script</option>
+            <option value='"Indie Flower", cursive'>Indie Flower</option>
+          </optgroup>
+        </select>
+
+        <input type="number" id="inspSizeInput" value="16" min="8" max="72" style="width:58px;" disabled title="Font Size" />
+
+        <button type="button" class="tool-btn" id="inspBoldBtn" disabled title="Bold"><strong>B</strong></button>
+        <button type="button" class="tool-btn" id="inspItalicBtn" disabled title="Italic"><em>I</em></button>
+        <button type="button" class="tool-btn" id="inspUnderlineBtn" disabled title="Underline"><u>U</u></button>
+
+        <button type="button" class="tool-btn" data-align="left" id="inspAlignL" disabled title="Align Left">L</button>
+        <button type="button" class="tool-btn" data-align="center" id="inspAlignC" disabled title="Align Center">C</button>
+        <button type="button" class="tool-btn" data-align="right" id="inspAlignR" disabled title="Align Right">R</button>
+
+        <label style="display:flex;align-items:center;gap:4px;" title="Text / Stroke Color">
+          Color <input type="color" id="inspColorInput" value="#0c0f14" disabled />
+        </label>
+
+        <label style="display:flex;align-items:center;gap:4px;" title="Background Patch (covers old PDF text)">
+          <input type="checkbox" id="inspBgToggle" disabled />
+          Patch <input type="color" id="inspBgColorInput" value="#ffffff" disabled />
+        </label>
+
+        <button type="button" class="tool-btn" id="inspMatchFontBtn" disabled title="Restore deterministic PDF font & size">Match Font</button>
+        <label style="display:flex;align-items:center;gap:4px;" title="Move selected item to page #">
+          Pg# <input type="number" id="inspMovePageInput" value="1" min="1" style="width:54px;" disabled />
+        </label>
+        <button type="button" class="tool-btn" id="inspMovePageBtn" disabled>Move</button>
+        <button type="button" class="tool-btn" id="inspDupBtn" disabled title="Duplicate">Dup</button>
+        <button type="button" class="tool-btn" id="inspFwdBtn" disabled title="Bring Forward">Up</button>
+        <button type="button" class="tool-btn" id="inspBackBtn" disabled title="Send Backward">Down</button>
+        <button type="button" class="tool-btn vermilion" id="inspDeleteBtn" disabled>Delete</button>
+      </div>
+
+      <!-- Interactive Multi-Page Canvas Stage -->
+      <div class="editor-stage" id="edCanvasStage">
+        <div style="color:#94a3b8;font-size:14px;padding:120px 20px;text-align:center;" id="edEmptyState">
+          Upload any PDF above to edit existing words/sentences, match fonts deterministically, add diagrams, arrows, shapes, and images directly in your browser.
+        </div>
+        <div class="page-stack hidden" id="edPageStack"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/api-slots.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pdf-editor.js"></script>
+</body>
+</html>

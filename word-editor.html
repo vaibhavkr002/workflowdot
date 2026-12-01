@@ -1,0 +1,686 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Browser Word Editor (.docx) — WORKFLOW.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Dancing+Script:wght@600;700&family=Fira+Code:wght@400;600;700&family=Indie+Flower&family=Inter:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,700;1,400&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Montserrat:ital,wght@0,400;0,700;1,400&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,400;0,700;1,400&family=Poppins:ital,wght@0,400;0,700;1,400&family=Roboto:ital,wght@0,400;0,700;1,400&family=Shadows+Into+Light&family=Source+Code+Pro:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@600;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js" defer></script>
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <style>
+    .word-wrap {
+      max-width: 1440px;
+      margin: 20px auto 52px;
+      padding: 0 clamp(14px, 2.5vw, 32px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .word-top-bar {
+      background: var(--glass-dark-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-dark-border);
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ribbon-shell {
+      position: relative;
+      background: var(--glass-light-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-light-border);
+      border-radius: var(--radius-lg);
+      padding: 12px 16px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ribbon-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .ribbon-sep {
+      width: 1px;
+      height: 22px;
+      background: var(--border-light);
+      margin: 0 3px;
+    }
+
+    .rb-btn {
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-canvas);
+      color: var(--text-dark);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+
+    .rb-btn:hover {
+      border-color: var(--text-dark);
+      background: #efede7;
+    }
+
+    .rb-btn.active {
+      background: var(--vermilion);
+      color: #ffffff;
+      border-color: var(--vermilion);
+    }
+
+    .rb-select,
+    .rb-input {
+      padding: 5px 8px;
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      background: #ffffff;
+      font-size: 12px;
+      font-family: var(--font-sans);
+    }
+
+    .symbols-popover {
+      position: absolute;
+      top: 100%;
+      right: 20px;
+      z-index: 40;
+      margin-top: 6px;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      box-shadow: var(--shadow-dark);
+      display: grid;
+      grid-template-columns: repeat(8, 34px);
+      gap: 6px;
+    }
+
+    .sym-btn {
+      height: 32px;
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      background: var(--bg-canvas);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sym-btn:hover {
+      background: #0c0f14;
+      color: #ffffff;
+    }
+
+    .find-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      padding: 10px 14px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+    }
+
+    /* 3-Part Workspace: Outline | A4 Stage | Review Comments */
+    .word-workspace {
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr) 260px;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .word-workspace.no-outline {
+      grid-template-columns: minmax(0, 1fr) 260px;
+    }
+
+    .word-workspace.no-comments {
+      grid-template-columns: 230px minmax(0, 1fr);
+    }
+
+    .word-workspace.no-outline.no-comments {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .side-panel {
+      background: var(--glass-light-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-light-border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), var(--shadow-soft);
+      max-height: 760px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .outline-item {
+      text-align: left;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 6px 9px;
+      font-size: 12px;
+      cursor: pointer;
+      color: var(--text-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .outline-item:hover {
+      border-color: var(--vermilion);
+    }
+
+    .comment-card {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-light);
+      border-left: 3px solid var(--vermilion);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .comment-card.resolved {
+      opacity: 0.6;
+      border-left-color: #10b981;
+    }
+
+    /* A4 Sheet Stage */
+    .word-stage {
+      background: #e9e6de;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 26px 16px;
+      min-height: 680px;
+      max-height: 760px;
+      overflow: auto;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .word-sheet-scaler {
+      transform-origin: top center;
+      transition: transform 150ms ease;
+    }
+
+    .word-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 20px 52px rgba(12, 15, 20, 0.16);
+      padding: 25.4mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-family: "Inter", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .word-sheet.landscape {
+      width: 297mm;
+      min-height: 210mm;
+    }
+
+    .sheet-hf {
+      font-size: 11px;
+      color: #64748b;
+      font-family: var(--font-mono);
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .sheet-footer {
+      font-size: 11px;
+      color: #64748b;
+      font-family: var(--font-mono);
+      border-top: 1px solid #e2e8f0;
+      padding-top: 6px;
+      margin-top: 18px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .word-editor-body {
+      flex: 1;
+      outline: none;
+      min-height: 220mm;
+    }
+
+    .word-editor-body a {
+      color: #ff4713;
+      text-decoration: underline;
+    }
+
+    .word-editor-body blockquote {
+      border-left: 4px solid #ff4713;
+      margin: 12px 0;
+      padding: 8px 14px;
+      background: #f8fafc;
+      color: #334155;
+    }
+
+    .word-editor-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+    }
+
+    .word-editor-body th,
+    .word-editor-body td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      min-width: 40px;
+    }
+
+    .word-editor-body th {
+      background: #0c0f14;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .word-caption {
+      font-size: 12.5px;
+      font-style: italic;
+      color: #475569;
+      text-align: center;
+      margin: 4px 0 12px;
+    }
+
+    .word-callout-box {
+      border: 2px solid #0c0f14;
+      border-left: 6px solid #ff4713;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      background: #fdfcf8;
+    }
+
+    .word-page-break {
+      border-top: 2px dashed #94a3b8;
+      margin: 22px 0;
+      padding-top: 4px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: #64748b;
+      user-select: none;
+      page-break-after: always;
+    }
+
+    .word-img-wrap {
+      display: block;
+      margin: 12px 0;
+      text-align: center;
+    }
+
+    .word-img-wrap img {
+      max-width: 100%;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .status-bar {
+      background: var(--glass-dark-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-dark-border);
+      color: #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 10px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+    }
+
+    @media (max-width: 1120px) {
+      .word-workspace,
+      .word-workspace.no-outline,
+      .word-workspace.no-comments {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      #sharedNavbar,
+      .word-top-bar,
+      .ribbon-shell,
+      .find-bar,
+      .side-panel,
+      .status-bar {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+      }
+      .word-wrap,
+      .word-workspace {
+        display: block;
+        margin: 0;
+        padding: 0;
+      }
+      .word-stage {
+        background: #ffffff;
+        border: none;
+        padding: 0;
+        max-height: none;
+        overflow: visible;
+      }
+      .word-sheet-scaler {
+        transform: none !important;
+      }
+      .word-sheet {
+        box-shadow: none;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header id="sharedNavbar"></header>
+
+  <main class="word-wrap">
+    <!-- TOP ACTION STRIP -->
+    <section class="word-top-bar">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="badge badge-vermilion">₹0 FREE &middot; ZERO AI</span>
+        <strong style="font-family:'Syne',sans-serif;font-size:16px;">BROWSER WORD EDITOR</strong>
+        <button type="button" class="rb-btn" id="wordNewDocBtn">New Blank Doc</button>
+
+        <select class="rb-select" id="wordTemplateSelect" title="Load Document Template">
+          <option value="">Templates...</option>
+          <option value="blank">Blank A4</option>
+          <option value="assignment">Academic Assignment</option>
+          <option value="letter">Formal Letter</option>
+          <option value="report">Project Report</option>
+        </select>
+
+        <label class="rb-btn" for="wordOpenDocxInput" style="cursor:pointer;">
+          Open .docx
+          <input type="file" id="wordOpenDocxInput" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden />
+        </label>
+
+        <button type="button" class="rb-btn" id="wordToggleFindBtn">Find &amp; Replace</button>
+        <button type="button" class="rb-btn active" id="wordToggleOutlineBtn">Outline</button>
+        <button type="button" class="rb-btn active" id="wordToggleCommentsBtn">Comments</button>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline btn-sm" id="wordExportPdfBtn">Export PDF</button>
+        <button type="button" class="btn btn-primary btn-sm" id="wordExportDocxBtn">Download .docx &rarr;</button>
+      </div>
+    </section>
+
+    <!-- FIND & REPLACE BAR -->
+    <div class="find-bar hidden" id="wordFindBar">
+      <input type="text" id="wordFindInput" class="rb-input" placeholder="Find text..." style="min-width:180px;" />
+      <input type="text" id="wordReplaceInput" class="rb-input" placeholder="Replace with..." style="min-width:180px;" />
+      <button type="button" class="rb-btn" id="wordReplaceAllBtn">Replace All</button>
+      <button type="button" class="rb-btn" id="wordCloseFindBtn">Close</button>
+    </div>
+
+    <!-- WORD-STYLE RIBBON TOOLBAR -->
+    <section class="ribbon-shell">
+      <!-- Row 1: History, Format Painter, Case, Typography -->
+      <div class="ribbon-row">
+        <button type="button" class="rb-btn" data-cmd="undo" title="Undo">Undo</button>
+        <button type="button" class="rb-btn" data-cmd="redo" title="Redo">Redo</button>
+        <button type="button" class="rb-btn" id="wordFormatPainterBtn" title="Copy formatting from selection and apply to next selection">Format Painter</button>
+        <button type="button" class="rb-btn" data-cmd="removeFormat" title="Clear Formatting">Clear</button>
+
+        <select class="rb-select" id="wordCaseSelect" title="Change Case">
+          <option value="">Aa Case...</option>
+          <option value="upper">UPPERCASE</option>
+          <option value="lower">lowercase</option>
+          <option value="title">Title Case</option>
+          <option value="sentence">Sentence case</option>
+        </select>
+
+        <span class="ribbon-sep"></span>
+
+        <select class="rb-select" id="wordBlockSelect" title="Block Style">
+          <option value="P">Normal Text</option>
+          <option value="H1">Heading 1</option>
+          <option value="H2">Heading 2</option>
+          <option value="H3">Heading 3</option>
+          <option value="BLOCKQUOTE">Blockquote</option>
+        </select>
+
+        <!-- Strictly 4 Font Style Categories with 20 Popular Fonts -->
+        <select class="rb-select" id="wordFontSelect" title="Font Family">
+          <optgroup label="Sans-Serif">
+            <option value='"Inter", Arial, sans-serif'>Inter</option>
+            <option value='"Plus Jakarta Sans", Arial, sans-serif'>Plus Jakarta Sans</option>
+            <option value='"Poppins", Arial, sans-serif'>Poppins</option>
+            <option value='"Roboto", Arial, sans-serif'>Roboto</option>
+            <option value='"Montserrat", Arial, sans-serif'>Montserrat</option>
+            <option value='Arial, sans-serif'>Arial</option>
+          </optgroup>
+          <optgroup label="Serif">
+            <option value='"Libre Baskerville", Georgia, serif'>Libre Baskerville</option>
+            <option value='"Merriweather", Georgia, serif'>Merriweather</option>
+            <option value='"Playfair Display", Georgia, serif'>Playfair Display</option>
+            <option value='"Lora", Georgia, serif'>Lora</option>
+            <option value='"Times New Roman", Times, serif'>Times New Roman</option>
+          </optgroup>
+          <optgroup label="Monospace">
+            <option value='"JetBrains Mono", monospace'>JetBrains Mono</option>
+            <option value='"Fira Code", monospace'>Fira Code</option>
+            <option value='"Source Code Pro", monospace'>Source Code Pro</option>
+            <option value='"Courier New", Courier, monospace'>Courier New</option>
+          </optgroup>
+          <optgroup label="Handwritten">
+            <option value='"Caveat", cursive'>Caveat</option>
+            <option value='"Patrick Hand", cursive'>Patrick Hand</option>
+            <option value='"Shadows Into Light", cursive'>Shadows Into Light</option>
+            <option value='"Dancing Script", cursive'>Dancing Script</option>
+            <option value='"Indie Flower", cursive'>Indie Flower</option>
+          </optgroup>
+        </select>
+
+        <input type="number" id="wordFontSizeInput" class="rb-input" value="15" min="8" max="72" style="width:54px;" title="Font Size (px)" />
+
+        <button type="button" class="rb-btn" data-cmd="bold"><strong>B</strong></button>
+        <button type="button" class="rb-btn" data-cmd="italic"><em>I</em></button>
+        <button type="button" class="rb-btn" data-cmd="underline"><u>U</u></button>
+        <button type="button" class="rb-btn" data-cmd="strikeThrough"><s>S</s></button>
+        <button type="button" class="rb-btn" data-cmd="subscript">X<sub>2</sub></button>
+        <button type="button" class="rb-btn" data-cmd="superscript">X<sup>2</sup></button>
+
+        <label style="display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;">
+          Text <input type="color" id="wordForeColor" value="#0f172a" />
+        </label>
+        <label style="display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;">
+          Hilite <input type="color" id="wordHiliteColor" value="#fef08a" />
+        </label>
+      </div>
+
+      <!-- Row 2: Paragraph, Links, Symbols, Insert Objects & Page Setup -->
+      <div class="ribbon-row">
+        <button type="button" class="rb-btn" data-cmd="justifyLeft">Left</button>
+        <button type="button" class="rb-btn" data-cmd="justifyCenter">Center</button>
+        <button type="button" class="rb-btn" data-cmd="justifyRight">Right</button>
+        <button type="button" class="rb-btn" data-cmd="justifyFull">Justify</button>
+
+        <span class="ribbon-sep"></span>
+
+        <button type="button" class="rb-btn" data-cmd="insertUnorderedList">&bull; List</button>
+        <button type="button" class="rb-btn" data-cmd="insertOrderedList">1. List</button>
+        <button type="button" class="rb-btn" data-cmd="outdent">Outdent</button>
+        <button type="button" class="rb-btn" data-cmd="indent">Indent</button>
+
+        <select class="rb-select" id="wordLineSpacingSelect" title="Line Spacing">
+          <option value="1.0">Spacing 1.0</option>
+          <option value="1.15">Spacing 1.15</option>
+          <option value="1.5" selected>Spacing 1.5</option>
+          <option value="2.0">Spacing 2.0</option>
+        </select>
+
+        <span class="ribbon-sep"></span>
+
+        <button type="button" class="rb-btn" id="wordAddLinkBtn">Add Link</button>
+        <button type="button" class="rb-btn" id="wordSymbolsBtn">Symbols &Omega;</button>
+        <button type="button" class="rb-btn" id="wordInsertTableBtn">+ Table</button>
+        <button type="button" class="rb-btn" id="wordAddRowBtn">+Row</button>
+        <button type="button" class="rb-btn" id="wordAddColBtn">+Col</button>
+
+        <label class="rb-btn" for="wordInsertImgInput" style="cursor:pointer;">
+          + Image
+          <input type="file" id="wordInsertImgInput" accept="image/png, image/jpeg" hidden />
+        </label>
+
+        <button type="button" class="rb-btn" id="wordCaptionBtn">+ Caption</button>
+        <button type="button" class="rb-btn" id="wordInsertDiagramBtn">+ Diagram</button>
+        <button type="button" class="rb-btn" id="wordInsertHrBtn">+ Divider</button>
+        <button type="button" class="rb-btn" id="wordInsertBreakBtn">+ Break</button>
+
+        <select class="rb-select" id="wordOrientSelect" title="Page Orientation">
+          <option value="portrait">Portrait</option>
+          <option value="landscape">Landscape</option>
+        </select>
+
+        <label style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;">
+          <input type="checkbox" id="wordHfToggle" checked /> H/F
+        </label>
+        <label style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;" title="Hide Header/Footer on Page 1">
+          <input type="checkbox" id="wordDiffFirstPage" /> Diff 1st Pg
+        </label>
+      </div>
+
+      <!-- Symbols Popover -->
+      <div class="symbols-popover hidden" id="wordSymbolsPopover" role="dialog" aria-label="Insert Symbol">
+        <button type="button" class="sym-btn">₹</button>
+        <button type="button" class="sym-btn">&plusmn;</button>
+        <button type="button" class="sym-btn">&rarr;</button>
+        <button type="button" class="sym-btn">&larr;</button>
+        <button type="button" class="sym-btn">&uarr;</button>
+        <button type="button" class="sym-btn">&darr;</button>
+        <button type="button" class="sym-btn">&le;</button>
+        <button type="button" class="sym-btn">&ge;</button>
+        <button type="button" class="sym-btn">&ne;</button>
+        <button type="button" class="sym-btn">&times;</button>
+        <button type="button" class="sym-btn">&divide;</button>
+        <button type="button" class="sym-btn">&deg;</button>
+        <button type="button" class="sym-btn">&sect;</button>
+        <button type="button" class="sym-btn">&copy;</button>
+        <button type="button" class="sym-btn">&reg;</button>
+        <button type="button" class="sym-btn">&trade;</button>
+      </div>
+    </section>
+
+    <!-- 3-PART WORKSPACE: OUTLINE | A4 STAGE | REVIEW COMMENTS -->
+    <section class="word-workspace" id="wordWorkspace">
+      <!-- Left: Document Outline -->
+      <aside class="side-panel" id="wordOutlinePanel">
+        <strong style="font-family:'Syne',sans-serif;font-size:13px;text-transform:uppercase;">Document Outline</strong>
+        <div id="wordOutlineList" style="display:flex;flex-direction:column;gap:6px;">
+          <span style="font-size:12px;color:#64748b;">Add Heading 1–3 to see outline.</span>
+        </div>
+      </aside>
+
+      <!-- Center: A4 Page Stage -->
+      <div class="word-stage">
+        <div class="word-sheet-scaler" id="wordSheetScaler">
+          <article class="word-sheet" id="wordSheet">
+            <div class="sheet-hf" id="wordHeaderBar">
+              <span contenteditable="true" id="wordHeaderText">WORKFLOW Document</span>
+              <span id="wordHeaderDate"></span>
+            </div>
+
+            <div class="word-editor-body" id="wordEditorBody" contenteditable="true" spellcheck="true">
+              <h1>Untitled Document</h1>
+              <p>Start typing here, choose a template above, or open an existing <strong>.docx</strong> file. Everything runs 100% in your browser with zero AI and zero server storage.</p>
+            </div>
+
+            <div class="sheet-footer" id="wordFooterBar">
+              <span contenteditable="true" id="wordFooterText">Prepared with WORKFLOW Word Editor</span>
+              <span id="wordFooterPageLabel">Page 1</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Right: Review Comments -->
+      <aside class="side-panel" id="wordCommentsPanel">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="font-family:'Syne',sans-serif;font-size:13px;text-transform:uppercase;">Review Comments</strong>
+          <button type="button" class="rb-btn" id="wordAddCommentBtn">+ Add</button>
+        </div>
+        <div id="wordCommentsList" style="display:flex;flex-direction:column;gap:8px;">
+          <span style="font-size:12px;color:#64748b;">Select text and click + Add to attach a local review note.</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- LIVE STATUS BAR -->
+    <footer class="status-bar">
+      <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
+        <span id="statPages">Pages: 1</span>
+        <span id="statWords">Words: 0</span>
+        <span id="statSelectedWords" class="hidden" style="color:#ff8b5e;">Selected: 0</span>
+        <span id="statChars">Characters: 0</span>
+      </div>
+
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+        <select class="rb-select" id="wordMarginSelect" style="background:#141821;color:#fff;border-color:rgba(255,255,255,0.2);">
+          <option value="normal">Margin: Normal (1")</option>
+          <option value="narrow">Margin: Narrow (0.5")</option>
+          <option value="thesis">Margin: Thesis/OJT (1.5" Left)</option>
+        </select>
+
+        <select class="rb-select" id="wordZoomSelect" style="background:#141821;color:#fff;border-color:rgba(255,255,255,0.2);">
+          <option value="0.75">Zoom 75%</option>
+          <option value="0.9">Zoom 90%</option>
+          <option value="1" selected>Zoom 100%</option>
+          <option value="1.25">Zoom 125%</option>
+          <option value="1.5">Zoom 150%</option>
+        </select>
+
+        <button type="button" class="rb-btn" id="statExportPdfBtn" style="background:#141821;color:#fff;border-color:rgba(255,255,255,0.25);">PDF</button>
+        <button type="button" class="rb-btn" id="statExportDocxBtn" style="background:#ff4713;color:#fff;border-color:#ff4713;">.docx</button>
+      </div>
+    </footer>
+  </main>
+
+  <script src="assets/js/api-slots.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/word-editor.js"></script>
+</body>
+</html>

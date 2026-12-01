@@ -1,0 +1,171 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile &amp; Preferences — WORKFLOW.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <style>
+    .profile-wrap {
+      max-width: 1200px;
+      margin: 26px auto 56px;
+      padding: 0 clamp(20px, 4vw, 48px);
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .profile-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .avatar-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--vermilion);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      flex-shrink: 0;
+      box-shadow: 0 10px 24px rgba(255, 71, 19, 0.35);
+    }
+
+    .tx-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-light);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <header id="sharedNavbar"></header>
+
+  <main class="profile-wrap">
+    <!-- DARK PROFILE HEADER -->
+    <section class="dark-card profile-hero">
+      <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+        <div class="avatar-circle" id="profAvatarCircle">WF</div>
+        <div>
+          <span class="badge badge-vermilion">100% CLIENT-SIDE &middot; ZERO SERVER STORAGE</span>
+          <h1 id="profHeroName" style="margin:8px 0 4px;font-family:'Syne',sans-serif;font-size:26px;">Student / Creator Profile</h1>
+          <div id="profHeroSub" style="font-size:13px;color:#94a3b8;">Engineering / CS / IT &middot; Saved locally in browser</div>
+        </div>
+      </div>
+
+      <div style="text-align:right;">
+        <div style="font-size:11.5px;color:#94a3b8;font-family:var(--font-mono);text-transform:uppercase;">Wallet Balance</div>
+        <div class="mono tabular" id="profWalletBal" style="font-size:30px;font-weight:800;color:#ff4713;">₹50</div>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <!-- 1. PROFILE IDENTITY & PREFERENCES FORM -->
+      <section class="surface-card" style="display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h2 style="margin:0;font-family:'Syne',sans-serif;font-size:18px;">Profile Identity &amp; Preferences</h2>
+          <span class="badge">LOCALSTORAGE</span>
+        </div>
+
+        <div class="field">
+          <label for="profFullName">Full Name</label>
+          <input type="text" id="profFullName" placeholder="e.g., Aarav Sharma" />
+        </div>
+
+        <div class="field">
+          <label for="profContact">Email / Phone</label>
+          <input type="text" id="profContact" placeholder="e.g., aarav@college.edu or 9876543210" />
+        </div>
+
+        <div class="field">
+          <label for="profTrack">Academic / Professional Track</label>
+          <select id="profTrack">
+            <option value="Undergraduate / School">Undergraduate / School</option>
+            <option value="MBA / Finance / Commerce">MBA / Finance / Commerce</option>
+            <option value="Engineering / CS / IT">Engineering / CS / IT</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="profLocation">Preferred Work Location / Campus (Optional)</label>
+          <input type="text" id="profLocation" placeholder="e.g., Bengaluru / NIT Campus" />
+        </div>
+
+        <button type="button" class="btn btn-primary" id="saveProfileBtn">
+          Save Profile &rarr;
+        </button>
+      </section>
+
+      <!-- 2. WALLET, TRIAL BONUS & SAVED CONTEXT SUMMARY -->
+      <section style="display:flex;flex-direction:column;gap:18px;">
+        <div class="surface-card" style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <h2 style="margin:0;font-family:'Syne',sans-serif;font-size:18px;">Wallet &amp; Trial Bonus</h2>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a href="checkout.html" class="btn btn-primary btn-sm">Top-Up Checkout &rarr;</a>
+              <a href="wallet.html" class="btn btn-outline btn-sm">Open Wallet</a>
+            </div>
+          </div>
+          <p style="margin:0;color:#64748b;font-size:13px;">
+            Unlock a one-time <strong>₹15 New-User Trial Bonus</strong> using your saved Email/Phone (or enter below).
+          </p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <input type="text" id="profTrialContact" placeholder="Mobile or Email for ₹15 Trial" style="flex:1;min-width:180px;padding:9px 12px;border:1px solid var(--border-light);border-radius:8px;font-size:13px;" />
+            <button type="button" class="btn btn-dark btn-sm" id="profClaimTrialBtn">Claim ₹15 Trial</button>
+          </div>
+        </div>
+
+        <div class="surface-card" style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h2 style="margin:0;font-family:'Syne',sans-serif;font-size:18px;">Saved ATS Resume Context</h2>
+            <a href="resume-editor.html" class="btn btn-outline btn-sm">Edit in Resume Builder &rarr;</a>
+          </div>
+          <div id="profResumeSummary" style="font-size:13px;color:#475569;line-height:1.6;"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 3. LOCAL SESSION ACTIVITY & PRIVACY / RESET CONTROLS -->
+    <section class="surface-card" style="display:flex;flex-direction:column;gap:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+        <div>
+          <h2 style="margin:0;font-family:'Syne',sans-serif;font-size:18px;">Local Session Activity &amp; Privacy</h2>
+          <p style="margin:4px 0 0;font-size:12.5px;color:#64748b;">
+            100% Client-Side &middot; Zero Server Storage. All preferences, documents, and logs live only in your browser.
+          </p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="clearLocalDataBtn" style="color:#e11d48;border-color:#fecdd3;">
+          Clear Local Browser Data
+        </button>
+      </div>
+
+      <div id="profActivityList" style="display:flex;flex-direction:column;gap:8px;">
+        <div style="color:#64748b;font-size:13px;">No local activity recorded yet.</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/api-slots.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/profile.js"></script>
+</body>
+</html>

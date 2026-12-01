@@ -1,0 +1,159 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Browser PDF Converter &amp; Page Tools — WORKFLOW.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <style>
+    .pdf-wrap {
+      max-width: 1320px;
+      margin: 26px auto 56px;
+      padding: 0 clamp(20px, 4vw, 48px);
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .drop-input {
+      border: 1px dashed #cbc6bc;
+      background: var(--bg-canvas);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      color: var(--text-dark);
+      font-size: 13px;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <header id="sharedNavbar"></header>
+
+  <main class="pdf-wrap">
+    <section class="dark-card" style="display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;">
+      <div>
+        <span class="badge badge-vermilion">₹0 FREE &middot; ZERO SERVER STORAGE</span>
+        <h1 style="margin:10px 0 6px;font-family:'Syne',sans-serif;font-size:28px;">PDF Converter &amp; Page Operations</h1>
+        <p style="margin:0;color:#94a3b8;font-size:14px;">
+          100% browser-side PDF &harr; Word, Image &harr; PDF, Merge, Split/Extract, and Reorder/Delete utilities.
+        </p>
+      </div>
+      <a href="pdf-editor.html" class="btn btn-primary btn-sm">Open PDF Editor &rarr;</a>
+    </section>
+
+    <!-- SECTION 1: PDF CONVERTER -->
+    <section>
+      <div class="section-head">
+        <h2 class="section-title">PDF Converter (PDF &harr; Word &middot; Image &harr; PDF)</h2>
+        <span class="badge">FREE &middot; CLIENT-SIDE</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="surface-card" style="display:flex;flex-direction:column;gap:14px;justify-content:space-between;">
+          <div>
+            <span class="badge badge-dark">CONVERTER 01</span>
+            <h3 style="margin:10px 0 6px;font-family:'Syne',sans-serif;font-size:18px;">PDF &rarr; Word (.docx)</h3>
+            <p style="margin:0 0 12px;color:#64748b;font-size:13px;">Extract text from every page of a PDF into an editable Word (.docx) document.</p>
+            <input type="file" id="pdfToWordInput" accept="application/pdf" class="drop-input" />
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="pdfToWordBtn">Convert to Word (.docx)</button>
+        </div>
+
+        <div class="surface-card" style="display:flex;flex-direction:column;gap:14px;justify-content:space-between;">
+          <div>
+            <span class="badge badge-dark">CONVERTER 02</span>
+            <h3 style="margin:10px 0 6px;font-family:'Syne',sans-serif;font-size:18px;">Word (.docx) / Text &rarr; PDF</h3>
+            <p style="margin:0 0 12px;color:#64748b;font-size:13px;">Convert a <span class="mono">.docx</span> or <span class="mono">.txt</span> file directly into a clean A4 PDF.</p>
+            <input type="file" id="wordToPdfInput" accept=".docx,.txt,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" class="drop-input" />
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="wordToPdfBtn">Convert to PDF</button>
+        </div>
+
+        <div class="surface-card" style="display:flex;flex-direction:column;gap:14px;justify-content:space-between;">
+          <div>
+            <span class="badge badge-dark">CONVERTER 03</span>
+            <h3 style="margin:10px 0 6px;font-family:'Syne',sans-serif;font-size:18px;">Images (JPG/PNG) &rarr; PDF</h3>
+            <p style="margin:0 0 12px;color:#64748b;font-size:13px;">Combine multiple JPG/PNG images into one A4 PDF.</p>
+            <input type="file" id="imgToPdfInput" accept="image/png, image/jpeg" multiple class="drop-input" />
+            <div id="imgToPdfInfo" style="margin-top:8px;font-size:12px;color:#64748b;">No images selected.</div>
+          </div>
+          <button type="button" class="btn btn-dark btn-sm" id="imgToPdfBtn">Convert Images to PDF</button>
+        </div>
+
+        <div class="surface-card" style="display:flex;flex-direction:column;gap:14px;justify-content:space-between;">
+          <div>
+            <span class="badge badge-dark">CONVERTER 04</span>
+            <h3 style="margin:10px 0 6px;font-family:'Syne',sans-serif;font-size:18px;">PDF &rarr; PNG Pages</h3>
+            <p style="margin:0 0 12px;color:#64748b;font-size:13px;">Render PDF pages to high-res PNG images directly in your browser.</p>
+            <input type="file" id="pdfToPngInput" accept="application/pdf" class="drop-input" />
+          </div>
+          <button type="button" class="btn btn-dark btn-sm" id="pdfToPngBtn">Export Pages as PNG</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: PDF PAGE OPERATIONS -->
+    <section>
+      <div class="section-head">
+        <h2 class="section-title">PDF Page Operations (Merge &middot; Split &middot; Reorder / Delete)</h2>
+        <span class="badge">FREE &middot; PDF-LIB</span>
+      </div>
+
+      <div class="grid-3">
+        <div class="surface-card" style="display:flex;flex-direction:column;gap:14px;justify-content:space-between;">
+          <div>
+            <span class="badge badge-vermilion">PAGES 01</span>
+            <h3 style="margin:10px 0 6px;font-family:'Syne',sans-serif;font-size:18px;">Merge PDFs</h3>
+            <p style="margin:0 0 12px;color:#64748b;font-size:13px;">Select 2 or more PDFs to merge into one document.</p>
+            <input type="file" id="mergePdfInput" accept="application/pdf" multiple class="drop-input" />
+            <div id="mergePdfInfo" style="margin-top:8px;font-size:12px;color:#64748b;">No files selected.</div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="mergePdfBtn">Merge &amp; Download PDF</button>
+        </div>
+
+        <div class="surface-card" style="display:flex;flex-direction:column;gap:14px;justify-content:space-between;">
+          <div>
+            <span class="badge badge-vermilion">PAGES 02</span>
+            <h3 style="margin:10px 0 6px;font-family:'Syne',sans-serif;font-size:18px;">Split / Extract Pages</h3>
+            <p style="margin:0 0 12px;color:#64748b;font-size:13px;">Extract page ranges (e.g., <span class="mono">1-3, 5</span>).</p>
+            <input type="file" id="splitPdfInput" accept="application/pdf" class="drop-input" style="margin-bottom:10px;" />
+            <div class="field">
+              <label for="splitRangeInput">Pages to Extract</label>
+              <input type="text" id="splitRangeInput" placeholder="e.g., 1-3, 5" value="1" />
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="splitPdfBtn">Extract &amp; Download PDF</button>
+        </div>
+
+        <div class="surface-card" style="display:flex;flex-direction:column;gap:14px;justify-content:space-between;">
+          <div>
+            <span class="badge badge-vermilion">PAGES 03</span>
+            <h3 style="margin:10px 0 6px;font-family:'Syne',sans-serif;font-size:18px;">Reorder / Delete Pages</h3>
+            <p style="margin:0 0 12px;color:#64748b;font-size:13px;">Specify exact page order (omit any page number to delete it).</p>
+            <input type="file" id="reorderPdfInput" accept="application/pdf" class="drop-input" style="margin-bottom:10px;" />
+            <div class="field">
+              <label for="reorderSeqInput">New Page Sequence</label>
+              <input type="text" id="reorderSeqInput" placeholder="e.g., 2, 1, 4" value="1" />
+            </div>
+          </div>
+          <button type="button" class="btn btn-dark btn-sm" id="reorderPdfBtn">Save Edited PDF</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/api-slots.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pdf-tools.js"></script>
+</body>
+</html>

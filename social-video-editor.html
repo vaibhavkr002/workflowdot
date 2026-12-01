@@ -1,0 +1,296 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social Video Studio — WORKFLOW. Multi-Platform Browser Video Editor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="stylesheet" href="assets/css/social-video-editor.css" />
+</head>
+<body>
+  <header id="sharedNavbar"></header>
+
+  <main class="container social-studio-wrap">
+    <div class="social-topbar">
+      <div>
+        <span class="badge badge-vermilion">SOCIAL &middot; BROWSER VIDEO EDITOR (STRICT ZERO AI)</span>
+        <h1 style="margin:8px 0 4px;font-family:'Syne',sans-serif;font-size:clamp(1.6rem,2.8vw,2.2rem);">
+          Social Video Studio (Reels, Shorts &amp; Promos)
+        </h1>
+        <p style="margin:0;color:#64748b;font-size:13.5px;">
+          100% browser-side HTML5 Canvas + Web Audio editing. Zero AI, zero server storage. Drag overlays directly on the frame.
+        </p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <button type="button" class="btn btn-dark btn-sm" id="loadDemoClipBtn">Load Demo Clip</button>
+        <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+          <span>Load Project (.json)</span>
+          <input type="file" id="loadProjectJsonInput" accept="application/json,.json" hidden />
+        </label>
+        <button type="button" class="btn btn-outline btn-sm" id="saveProjectJsonBtn">Save Project (.json)</button>
+      </div>
+    </div>
+
+    <div class="social-workspace">
+      <!-- LEFT CONTROLS -->
+      <aside class="surface-card social-panel">
+        <!-- 1. Media Import -->
+        <div class="studio-group">
+          <h2 class="studio-group-title">
+            <span>1. Media Import</span>
+            <span class="mono" style="font-size:10.5px;color:#64748b;">LOCAL ONLY</span>
+          </h2>
+          <label class="file-drop-btn">
+            <span id="videoFileLabel">Upload Video (MP4 / WebM / MOV)</span>
+            <span class="badge">VIDEO</span>
+            <input type="file" id="videoFileInput" accept="video/mp4,video/webm,video/quicktime,video/*" hidden />
+          </label>
+          <label class="file-drop-btn">
+            <span id="audioFileLabel">Add Music Track (MP3 / WAV)</span>
+            <span class="badge">AUDIO</span>
+            <input type="file" id="audioFileInput" accept="audio/mpeg,audio/wav,audio/*" hidden />
+          </label>
+        </div>
+
+        <!-- 2. Multi-Platform Aspect Ratios & Safe Zones -->
+        <div class="studio-group">
+          <h2 class="studio-group-title"><span>2. Platform Format &amp; Safe Zone</span></h2>
+          <div class="ratio-pills" id="aspectRatioGroup">
+            <button type="button" class="mini-chip vermilion is-active" data-ratio="9:16">9:16 Reels/Shorts</button>
+            <button type="button" class="mini-chip vermilion" data-ratio="4:5">4:5 Feed</button>
+            <button type="button" class="mini-chip vermilion" data-ratio="1:1">1:1 Square</button>
+            <button type="button" class="mini-chip vermilion" data-ratio="16:9">16:9 YouTube</button>
+          </div>
+          <div class="field-grid-2" style="align-items:end;">
+            <div>
+              <label for="bgFillSelect" style="font-size:11px;font-weight:700;display:block;margin-bottom:4px;">Background Fill</label>
+              <select id="bgFillSelect" class="ctrl-select">
+                <option value="blur">Blurred Video Frame</option>
+                <option value="obsidian">Obsidian Dark (#0c0f14)</option>
+                <option value="alabaster">Alabaster Light (#f7f6f2)</option>
+                <option value="vermilion">Vermilion Accent (#ff4713)</option>
+              </select>
+            </div>
+            <label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:8px 10px;border-radius:8px;border:1px solid var(--border-light);background:rgba(255,255,255,0.75);cursor:pointer;">
+              <input type="checkbox" id="safeZoneToggle" checked />
+              <span>Safe-Zone Guides</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 3. Video Transform (Zoom, Pan, Mirror) -->
+        <div class="studio-group">
+          <h2 class="studio-group-title">
+            <span>3. Clip Transform</span>
+            <button type="button" class="mini-chip" id="flipHorizBtn">Mirror: Off</button>
+          </h2>
+          <div class="field-grid-3">
+            <label style="font-size:10.5px;font-family:var(--font-mono);display:flex;flex-direction:column;gap:2px;">
+              <span>Zoom: <strong id="zoomVal">100%</strong></span>
+              <input type="range" id="zoomSlider" min="100" max="200" step="2" value="100" class="scrubber-range" />
+            </label>
+            <label style="font-size:10.5px;font-family:var(--font-mono);display:flex;flex-direction:column;gap:2px;">
+              <span>Pan X: <strong id="panXVal">0%</strong></span>
+              <input type="range" id="panXSlider" min="-50" max="50" step="1" value="0" class="scrubber-range" />
+            </label>
+            <label style="font-size:10.5px;font-family:var(--font-mono);display:flex;flex-direction:column;gap:2px;">
+              <span>Pan Y: <strong id="panYVal">0%</strong></span>
+              <input type="range" id="panYSlider" min="-50" max="50" step="1" value="0" class="scrubber-range" />
+            </label>
+          </div>
+        </div>
+
+        <!-- 4. Speed, Video Fade & Audio Fades -->
+        <div class="studio-group">
+          <h2 class="studio-group-title"><span>4. Speed, Fades &amp; Audio</span></h2>
+          <div class="speed-pills" id="speedGroup">
+            <button type="button" class="mini-chip" data-speed="0.5">0.5x</button>
+            <button type="button" class="mini-chip" data-speed="0.75">0.75x</button>
+            <button type="button" class="mini-chip is-active" data-speed="1">1x</button>
+            <button type="button" class="mini-chip" data-speed="1.25">1.25x</button>
+            <button type="button" class="mini-chip" data-speed="1.5">1.5x</button>
+            <button type="button" class="mini-chip" data-speed="2">2x</button>
+          </div>
+          <div class="field-grid-2">
+            <div>
+              <label for="clipVolSlider" style="font-size:11px;font-weight:700;display:flex;justify-content:space-between;">
+                <span>Clip Vol</span>
+                <button type="button" id="muteClipBtn" style="border:none;background:none;color:var(--vermilion);font-weight:700;cursor:pointer;padding:0;">Mute</button>
+              </label>
+              <input type="range" id="clipVolSlider" min="0" max="1" step="0.05" value="1" class="scrubber-range" />
+            </div>
+            <div>
+              <label for="musicVolSlider" style="font-size:11px;font-weight:700;display:flex;justify-content:space-between;">
+                <span>Music Vol</span>
+                <button type="button" id="muteMusicBtn" style="border:none;background:none;color:var(--vermilion);font-weight:700;cursor:pointer;padding:0;">Mute</button>
+              </label>
+              <input type="range" id="musicVolSlider" min="0" max="1" step="0.05" value="0.6" class="scrubber-range" />
+            </div>
+          </div>
+          <div class="field-grid-2">
+            <label style="font-size:10.5px;font-family:var(--font-mono);display:flex;flex-direction:column;gap:2px;">
+              <span>Video Fade In/Out: <strong id="videoFadeVal">0.0s</strong></span>
+              <input type="range" id="videoFadeSlider" min="0" max="2" step="0.1" value="0" class="scrubber-range" />
+            </label>
+            <label style="font-size:10.5px;font-family:var(--font-mono);display:flex;flex-direction:column;gap:2px;">
+              <span>Music Fade In/Out: <strong id="musicFadeVal">0.5s</strong></span>
+              <input type="range" id="musicFadeSlider" min="0" max="2" step="0.1" value="0.5" class="scrubber-range" />
+            </label>
+          </div>
+        </div>
+
+        <!-- 5. Color Grading & Tone Adjustments -->
+        <div class="studio-group">
+          <h2 class="studio-group-title"><span>5. Color Grade &amp; Tone</span></h2>
+          <div class="grade-pills" id="gradeGroup">
+            <button type="button" class="mini-chip is-active" data-grade="natural">Natural</button>
+            <button type="button" class="mini-chip" data-grade="reelpop">Reel Pop</button>
+            <button type="button" class="mini-chip" data-grade="obsidian">Obsidian Contrast</button>
+            <button type="button" class="mini-chip" data-grade="warm">Warm Film</button>
+            <button type="button" class="mini-chip" data-grade="bw">B&amp;W Editorial</button>
+          </div>
+          <div class="field-grid-2">
+            <label style="font-size:10.5px;font-family:var(--font-mono);display:flex;flex-direction:column;gap:2px;">
+              <span>Brightness: <strong id="brightVal">100%</strong></span>
+              <input type="range" id="brightSlider" min="60" max="140" step="2" value="100" class="scrubber-range" />
+            </label>
+            <label style="font-size:10.5px;font-family:var(--font-mono);display:flex;flex-direction:column;gap:2px;">
+              <span>Contrast: <strong id="contrastVal">100%</strong></span>
+              <input type="range" id="contrastSlider" min="60" max="160" step="2" value="100" class="scrubber-range" />
+            </label>
+            <label style="font-size:10.5px;font-family:var(--font-mono);display:flex;flex-direction:column;gap:2px;">
+              <span>Saturation: <strong id="satVal">100%</strong></span>
+              <input type="range" id="satSlider" min="0" max="180" step="2" value="100" class="scrubber-range" />
+            </label>
+            <label style="font-size:10.5px;font-family:var(--font-mono);display:flex;flex-direction:column;gap:2px;">
+              <span>Vignette: <strong id="vigVal">0%</strong></span>
+              <input type="range" id="vigSlider" min="0" max="80" step="2" value="0" class="scrubber-range" />
+            </label>
+          </div>
+        </div>
+
+        <!-- 6. Multi-Layer Overlays & Stickers -->
+        <div class="studio-group">
+          <h2 class="studio-group-title">
+            <span>6. Overlays &amp; Stickers</span>
+            <button type="button" class="btn btn-dark btn-sm" id="addOverlayBtn" style="padding:4px 9px;font-size:11px;">+ Add Text</button>
+          </h2>
+          <input type="text" id="overlayTextInput" class="ctrl-input" placeholder="Caption / Hook Text..." value="NEW DROP" />
+          <div class="field-grid-2">
+            <select id="overlayFontSelect" class="ctrl-select">
+              <option value="Space Grotesk">Space Grotesk</option>
+              <option value="Inter">Inter</option>
+              <option value="Syne">Syne Bold</option>
+              <option value="JetBrains Mono">JetBrains Mono</option>
+              <option value="Caveat">Caveat Script</option>
+            </select>
+            <input type="number" id="overlaySizeInput" class="ctrl-input" min="16" max="84" value="34" title="Font Size (px)" />
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;">
+            <label style="display:flex;align-items:center;gap:5px;">
+              <span>Text</span>
+              <input type="color" id="overlayColorInput" value="#ffffff" />
+            </label>
+            <label style="display:flex;align-items:center;gap:5px;">
+              <input type="checkbox" id="overlayPillCheck" checked />
+              <span>Pill BG</span>
+            </label>
+            <input type="color" id="overlayBgInput" value="#ff4713" title="Pill Background Color" />
+          </div>
+
+          <div class="layer-actions">
+            <button type="button" class="mini-chip" id="dupOverlayBtn">Duplicate</button>
+            <button type="button" class="mini-chip" id="frontOverlayBtn">Forward</button>
+            <button type="button" class="mini-chip" id="backOverlayBtn">Back</button>
+            <button type="button" class="mini-chip" id="delOverlayBtn" style="color:#dc2626;">Delete</button>
+          </div>
+
+          <div class="sticker-grid" id="stickerQuickGrid">
+            <button type="button" class="mini-chip" data-sticker="NEW DROP">NEW DROP</button>
+            <button type="button" class="mini-chip" data-sticker="LIMITED OFFER">LIMITED OFFER</button>
+            <button type="button" class="mini-chip" data-sticker="SWIPE UP">SWIPE UP</button>
+            <button type="button" class="mini-chip" data-sticker="LINK IN BIO">LINK IN BIO</button>
+            <button type="button" class="mini-chip" data-sticker="WATCH TILL END">WATCH TILL END</button>
+            <button type="button" class="mini-chip" data-sticker="PRO TIP">PRO TIP</button>
+            <button type="button" class="mini-chip" data-sticker="BEST SELLER">BEST SELLER</button>
+            <button type="button" class="mini-chip" data-sticker="✓">✓</button>
+          </div>
+
+          <div class="overlay-list" id="overlayList"></div>
+        </div>
+      </aside>
+
+      <!-- RIGHT STAGE & TIMELINE -->
+      <section class="surface-card stage-card">
+        <div class="stage-toolbar">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <span class="badge badge-dark" id="stageRatioBadge">9:16 &middot; 540&times;960</span>
+            <span class="mono" style="font-size:11px;color:#64748b;" id="exportSlotNote">// [API_SLOT: POST /api/social/video-export]</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" id="capturePngBtn">Capture Frame (PNG)</button>
+            <button type="button" class="btn btn-primary btn-sm" id="exportWebmBtn">Export Video (.webm)</button>
+          </div>
+        </div>
+
+        <div class="canvas-viewport">
+          <canvas id="socialCanvas" width="540" height="960"></canvas>
+        </div>
+
+        <video id="sourceVideo" playsinline crossorigin="anonymous" hidden></video>
+        <audio id="bgAudio" playsinline crossorigin="anonymous" loop hidden></audio>
+
+        <!-- Timeline & Trim Precision Controls -->
+        <div class="transport-bar">
+          <div class="transport-controls">
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+              <button type="button" class="btn btn-dark btn-sm" id="playPauseBtn">Play</button>
+              <button type="button" class="btn btn-outline btn-sm" id="stepBackBtn" title="Step -0.1s">-0.1s</button>
+              <button type="button" class="btn btn-outline btn-sm" id="stepFwdBtn" title="Step +0.1s">+0.1s</button>
+              <span class="mono" id="timecodeDisplay" style="font-size:12px;font-weight:700;">00:00.0 / 00:00.0</span>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+              <label style="display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;cursor:pointer;">
+                <input type="checkbox" id="loopSegmentToggle" />
+                <span>Loop Segment</span>
+              </label>
+              <button type="button" class="btn btn-outline btn-sm" id="setTrimInBtn">Set In</button>
+              <button type="button" class="btn btn-outline btn-sm" id="setTrimOutBtn">Set Out</button>
+              <button type="button" class="btn btn-outline btn-sm" id="splitSegmentBtn">Split at Playhead</button>
+            </div>
+          </div>
+
+          <div class="scrubber-wrap">
+            <input type="range" id="timelineScrubber" min="0" max="10" step="0.05" value="0" class="scrubber-range" aria-label="Timeline Scrubber" />
+            <div class="field-grid-2">
+              <label style="font-size:11px;font-family:var(--font-mono);display:flex;flex-direction:column;gap:3px;">
+                <span>Trim In: <strong id="trimInVal">0.0s</strong></span>
+                <input type="range" id="trimInSlider" min="0" max="10" step="0.1" value="0" class="scrubber-range" />
+              </label>
+              <label style="font-size:11px;font-family:var(--font-mono);display:flex;flex-direction:column;gap:3px;">
+                <span>Trim Out: <strong id="trimOutVal">10.0s</strong></span>
+                <input type="range" id="trimOutSlider" min="0" max="10" step="0.1" value="10" class="scrubber-range" />
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size:11px;font-weight:700;margin-bottom:6px;color:#475569;">Clip Segments (Click to select &amp; jump)</div>
+            <div class="segments-strip" id="segmentsStrip"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="assets/js/api-slots.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/social-video-editor.js"></script>
+</body>
+</html>

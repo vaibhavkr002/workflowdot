@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Same-Handwriting Notes &amp; Assignment Studio — WORKFLOW.</title>
+
+  <!-- Google Fonts: UI + Handwriting Fallback Stroke Layers -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Indie+Flower&family=JetBrains+Mono:wght@400;500;600;700&family=Patrick+Hand&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Shadows+Into+Light&family=Space+Grotesk:wght@600;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Client-side PDF & Word (.docx) Generation (jsPDF + JSZip CDN) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+
+  <!-- Studio Styles -->
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="stylesheet" href="assets/css/handwriting.css" />
+</head>
+<body>
+  <header id="sharedNavbar"></header>
+  <div class="studio-shell">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 19l7-7 3 3-7 7-3-3z" />
+            <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+            <path d="M2 2l7.586 7.586" />
+            <circle cx="11" cy="11" r="2" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Same-Handwriting Notes &amp; Assignment Studio</h1>
+          <p class="brand-subtitle">Zero-Storage Client Canvas &middot; Profit-Safe Slab Engine</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="pill slab-badge" id="activeSlabBadge" title="Active Page Slab">
+          <span class="dot"></span>
+          <span id="activeSlabText">8 Pages &middot; ₹10</span>
+        </div>
+
+        <div class="pill wallet-pill" id="walletPill" title="Demo Wallet Balance (stored in localStorage)">
+          <span class="wallet-label">Wallet</span>
+          <span class="wallet-amount" id="walletBalanceText">₹50</span>
+          <button type="button" class="wallet-topup-btn" id="demoTopupBtn" title="Reset / Add ₹50 Demo Balance">+₹50</button>
+          <a href="checkout.html" class="wallet-topup-btn" style="text-decoration:none;" title="Top-Up in Checkout">Checkout</a>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="generateBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+          </svg>
+          <span>Generate Assignment</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- STATUS / ALERT TOAST BAR -->
+    <div class="status-banner hidden" id="statusBanner" role="status" aria-live="polite">
+      <span id="statusMessage"></span>
+      <button type="button" class="status-close" id="statusCloseBtn" aria-label="Dismiss message">&times;</button>
+    </div>
+
+    <!-- TWO-COLUMN STUDIO WORKSPACE -->
+    <main class="studio-grid">
+      <!-- LEFT PANEL: SETUP, HANDWRITING & CONTENT INPUTS -->
+      <aside class="panel panel-left">
+        <!-- 1. PAGE SLAB SELECTOR -->
+        <section class="control-card">
+          <div class="section-header">
+            <h2>1. Page Slab Lock</h2>
+            <span class="badge-mono">STRICT CAP</span>
+          </div>
+          <div class="slab-grid" id="slabSelector" role="radiogroup" aria-label="Select Page Slab">
+            <button type="button" class="slab-card active" data-slab="8" data-price="10" aria-checked="true">
+              <div class="slab-top">
+                <span class="slab-name">Slab A</span>
+                <span class="slab-price">₹10</span>
+              </div>
+              <div class="slab-pages">Up to 8 Pages</div>
+            </button>
+
+            <button type="button" class="slab-card" data-slab="15" data-price="19" aria-checked="false">
+              <div class="slab-top">
+                <span class="slab-name">Slab B</span>
+                <span class="slab-price">₹19</span>
+              </div>
+              <div class="slab-pages">Up to 15 Pages</div>
+            </button>
+
+            <button type="button" class="slab-card" data-slab="30" data-price="35" aria-checked="false">
+              <div class="slab-top">
+                <span class="slab-name">Slab C</span>
+                <span class="slab-price">₹35</span>
+              </div>
+              <div class="slab-pages">Up to 30 Pages</div>
+            </button>
+
+            <button type="button" class="slab-card" data-slab="50" data-price="59" aria-checked="false">
+              <div class="slab-top">
+                <span class="slab-name">Slab D (Max)</span>
+                <span class="slab-price">₹59</span>
+              </div>
+              <div class="slab-pages">Up to 50 Pages</div>
+            </button>
+          </div>
+        </section>
+
+        <!-- 2. HANDWRITING SAMPLE & STYLE CONTROLS -->
+        <section class="control-card">
+          <div class="section-header">
+            <h2>2. Handwriting &amp; Sheet Style</h2>
+            <span class="badge-mono">IN-MEMORY</span>
+          </div>
+
+          <!-- Sample Upload -->
+          <div class="upload-row">
+            <label class="upload-box" for="sampleUploadInput">
+              <input type="file" id="sampleUploadInput" accept="image/png, image/jpeg" hidden />
+              <div class="upload-copy">
+                <span class="upload-title">Upload Handwriting Sample (Optional)</span>
+                <span class="upload-hint">JPG / PNG &middot; Analyzed in memory only</span>
+              </div>
+              <span class="btn-chip">Choose File</span>
+            </label>
+            <div class="sample-preview hidden" id="samplePreviewBox">
+              <img id="sampleThumbImg" alt="Handwriting sample preview" />
+              <div class="sample-meta">
+                <span id="sampleFileName">sample.png</span>
+                <button type="button" class="link-danger" id="clearSampleBtn">Remove</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Preset Style, Ink Tone, Sheet Type -->
+          <div class="form-grid-3">
+            <div class="field">
+              <label for="stylePreset">Handwriting Style</label>
+              <select id="stylePreset">
+                <option value="neat">Neat Ballpoint</option>
+                <option value="cursive">Cursive Flow</option>
+                <option value="fast">Exam Rapid</option>
+                <option value="print">Clean Print</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="inkTone">Ink Tone</label>
+              <select id="inkTone">
+                <option value="blue_ballpoint">Blue Ballpoint</option>
+                <option value="dark_navy">Dark Navy Ink</option>
+                <option value="black_gel">Black Gel Pen</option>
+                <option value="royal_blue">Royal Blue Ink</option>
+                <option value="red_accent">Red Accent Ink</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="sheetType">Sheet Type</label>
+              <select id="sheetType">
+                <option value="ruled">Ruled Notebook</option>
+                <option value="plain">Plain Blank Sheet</option>
+                <option value="wide_ruled">Wide-Ruled Sheet</option>
+                <option value="grid">Grid / Graph Sheet</option>
+                <option value="lab_margin">Lab / Margin Sheet</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Extra Sheet Controls: Line Spacing, Page Numbers, Red Margin Line -->
+          <div class="form-grid-3">
+            <div class="field">
+              <label for="lineSpacingCtrl">Line Spacing</label>
+              <select id="lineSpacingCtrl">
+                <option value="compact">Compact</option>
+                <option value="standard" selected>Standard</option>
+                <option value="spacious">Spacious</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="pageNumberPosCtrl">Page Numbers</label>
+              <select id="pageNumberPosCtrl">
+                <option value="top_right" selected>Top Right</option>
+                <option value="bottom_center">Bottom Center</option>
+                <option value="off">Off</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="redMarginCtrl">Red Margin Line</label>
+              <select id="redMarginCtrl">
+                <option value="on" selected>On</option>
+                <option value="off">Off</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Sliders -->
+          <div class="slider-group">
+            <div class="slider-row">
+              <div class="slider-label">
+                <span>Slant</span>
+                <span class="mono-val" id="slantVal">-2°</span>
+              </div>
+              <input type="range" id="slantSlider" min="-10" max="12" step="1" value="-2" />
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-label">
+                <span>Naturalness / Jitter</span>
+                <span class="mono-val" id="jitterVal">65%</span>
+              </div>
+              <input type="range" id="jitterSlider" min="0" max="100" step="5" value="65" />
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-label">
+                <span>Text Scale</span>
+                <span class="mono-val" id="scaleVal">100%</span>
+              </div>
+              <input type="range" id="scaleSlider" min="80" max="125" step="5" value="100" />
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. ASSIGNMENT / NOTES DETAILS -->
+        <section class="control-card">
+          <div class="section-header">
+            <h2>3. Assignment Details &amp; Content</h2>
+            <span class="badge-mono">LOCAL HEADER</span>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:-4px;">
+            <span style="font-size:12px;font-weight:700;color:var(--hw-text-sec);">Student Header</span>
+            <span style="font-size:11px;font-family:var(--font-mono);color:var(--hw-text-muted);">Optional &mdash; leave blank to skip</span>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="studentName">Student Name</label>
+              <input type="text" id="studentName" placeholder="Optional (e.g., Aarav Sharma)" />
+            </div>
+            <div class="field">
+              <label for="studentRoll">Roll / ID</label>
+              <input type="text" id="studentRoll" placeholder="Optional (e.g., CS-2026-042)" />
+            </div>
+            <div class="field">
+              <label for="subjectName">Subject / Course</label>
+              <input type="text" id="subjectName" placeholder="Optional (e.g., Operating Systems)" />
+            </div>
+            <div class="field">
+              <label for="assignmentDate">Date</label>
+              <input type="date" id="assignmentDate" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="assignmentTitle">College / Assignment Title</label>
+            <input type="text" id="assignmentTitle" placeholder="Optional (e.g., NIT Lab Assignment #3)" />
+          </div>
+
+          <div class="preset-bar">
+            <span class="preset-label">Presets:</span>
+            <button type="button" class="btn-chip" id="presetOsBtn">OS Scheduling + Diagrams</button>
+            <button type="button" class="btn-chip" id="presetNetBtn">Networks Deep-Dive (Multi-Page)</button>
+            <button type="button" class="btn-chip" id="presetFinBtn">Financial Variance &amp; Costing</button>
+            <button type="button" class="btn-chip" id="presetDbmsBtn">DBMS &amp; Normalization Flow</button>
+          </div>
+
+          <div class="field">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <label for="topicInput">Topic / Syllabus / Questions</label>
+              <span style="font-size:10.5px;font-family:var(--font-mono);font-weight:700;color:var(--hw-vermilion);text-transform:uppercase;">Required</span>
+            </div>
+
+            <div class="preset-bar" style="margin-bottom:4px;">
+              <span class="preset-label">Quick Insert:</span>
+              <button type="button" class="btn-chip" id="insertFlowChip">+ Flow Diagram</button>
+              <button type="button" class="btn-chip" id="insertChartChip">+ Bar Chart</button>
+              <button type="button" class="btn-chip" id="insertTableChip">+ Key Table</button>
+              <button type="button" class="btn-chip" id="insertBoxChip">+ Highlight Box</button>
+            </div>
+
+            <textarea
+              id="topicInput"
+              rows="6"
+              required
+              placeholder="Enter assignment topic, questions, or structured notes. Use the Quick Insert chips above for [FLOW], [CHART], [TABLE], and [BOX] blocks..."
+            ></textarea>
+            <div class="field-error hidden" id="topicValidationMsg" role="alert">
+              Please enter a topic, syllabus points, or questions before generating.
+            </div>
+          </div>
+
+          <!-- Optional Embedded Figure Upload -->
+          <div class="upload-row">
+            <label class="upload-box" for="embedImageInput">
+              <input type="file" id="embedImageInput" accept="image/png, image/jpeg" hidden />
+              <div class="upload-copy">
+                <span class="upload-title">Embed Custom Diagram / Image (Optional)</span>
+                <span class="upload-hint">PNG / JPG &middot; Inserted with page-break safety</span>
+              </div>
+              <span class="btn-chip">Attach Image</span>
+            </label>
+            <div class="sample-preview hidden" id="embedPreviewBox">
+              <img id="embedThumbImg" alt="Embedded figure preview" />
+              <div class="sample-meta">
+                <span id="embedFileName">figure.png</span>
+                <button type="button" class="link-danger" id="clearEmbedBtn">Remove</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <!-- RIGHT PANEL: MULTI-PAGE PREVIEW & EXPORT -->
+      <section class="panel panel-right">
+        <div class="preview-toolbar">
+          <div class="page-nav">
+            <button type="button" class="btn btn-ghost" id="prevPageBtn" disabled aria-label="Previous Page">&larr; Prev</button>
+            <span class="page-counter" style="display:inline-flex;align-items:center;gap:5px;min-width:auto;">
+              Page
+              <input type="number" id="pageJumpInput" min="1" value="1" aria-label="Jump to page number" style="width:48px;padding:3px 6px;border:1px solid var(--hw-border);border-radius:6px;font-family:var(--font-mono);font-size:12px;text-align:center;" />
+              <span id="pageTotalLabel">of 1</span>
+            </span>
+            <button type="button" class="btn btn-ghost" id="nextPageBtn" disabled aria-label="Next Page">Next &rarr;</button>
+            <span class="badge-mono" id="slabUsageMeter" title="Rendered pages vs selected slab cap">1 / 8 Pages &middot; Slab A</span>
+          </div>
+
+          <div class="zoom-controls">
+            <button type="button" class="btn-chip" id="zoomOutBtn" title="Zoom Out">-</button>
+            <span class="mono-val" id="zoomVal">Fit</span>
+            <button type="button" class="btn-chip" id="zoomInBtn" title="Zoom In">+</button>
+            <button type="button" class="btn-chip" id="zoomFitBtn" title="Fit to Panel">Fit</button>
+          </div>
+
+          <div class="export-actions">
+            <button type="button" class="btn btn-secondary" id="downloadPngBtn">
+              Download Page (PNG)
+            </button>
+            <button type="button" class="btn btn-emerald-outline" id="downloadPdfBtn">
+              Download All (PDF)
+            </button>
+            <button type="button" class="btn btn-word-outline" id="downloadWordBtn">
+              Download All (Word)
+            </button>
+          </div>
+        </div>
+
+        <!-- PAGE LIMIT REACHED BANNER (Shown when content exceeds maxPages) -->
+        <div class="limit-banner hidden" id="pageLimitBanner">
+          <div class="limit-info">
+            <strong id="limitBannerTitle">Page Limit Reached (8 pages)</strong>
+            <span id="limitBannerDesc">Remaining content was safely locked to protect your selected slab.</span>
+          </div>
+          <div class="limit-actions" id="limitUpgradeActions">
+            <!-- Populated dynamically by handwriting-engine.js -->
+          </div>
+        </div>
+
+        <!-- CANVAS STAGE -->
+        <div class="canvas-stage" id="canvasStage">
+          <div class="canvas-frame" id="canvasFrame">
+            <canvas id="pageCanvas" width="794" height="1123"></canvas>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="assets/js/api-slots.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/handwriting-engine.js"></script>
+</body>
+</html>

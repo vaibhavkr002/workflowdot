@@ -1,0 +1,117 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video Upscaler (₹15 · Max 5 Min · 420p to 4K · Zero AI) — WORKFLOW.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="stylesheet" href="assets/css/upscaler-studio.css" />
+</head>
+<body>
+  <header id="sharedNavbar"></header>
+
+  <main class="container upscale-shell">
+    <section class="dark-card upscale-hero">
+      <div>
+        <span class="badge badge-vermilion">PAID &middot; ₹15 &middot; MAX 5 MIN &middot; 420P TO 4K &middot; ZERO AI</span>
+        <h1 style="margin:10px 0 6px;font-family:'Syne',sans-serif;font-size:clamp(1.6rem,2.8vw,2.2rem);">
+          Video Upscaler Studio (Up to 4K)
+        </h1>
+        <p style="margin:0;color:#94a3b8;font-size:13.5px;max-width:650px;">
+          Upscale MP4, WebM, and MOV clips (strictly capped at 5 minutes / 300s) from 420p/720p up to 1080p / 2K / 4K using pure browser Canvas + Web Audio/MediaRecorder processing. Zero AI, zero server storage.
+        </p>
+      </div>
+      <div style="display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;flex-shrink:0;">
+        <a href="image-upscaler.html" class="btn btn-sm" style="color:#0c0f14;background:#f7f6f2;border:1px solid rgba(255,255,255,0.22);white-space:nowrap;">Image Upscaler (₹2) &rarr;</a>
+        <a href="wallet.html" class="btn btn-primary btn-sm" style="white-space:nowrap;">Top-Up Wallet</a>
+      </div>
+    </section>
+
+    <div id="lowBalAlert" class="low-bal-alert">
+      <div id="lowBalMsg" style="font-weight:700;color:#0c0f14;">Insufficient wallet balance (₹15 required).</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="checkout.html" class="btn btn-primary btn-sm">Top-Up in Checkout &rarr;</a>
+        <a href="wallet.html" class="btn btn-dark btn-sm">Open Wallet</a>
+      </div>
+    </div>
+
+    <section class="upscale-grid">
+      <aside class="surface-card upscale-controls">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+          <span class="badge badge-vermilion">₹15 / VIDEO &middot; MAX 5 MIN</span>
+          <span class="mono" style="font-size:10.5px;color:#64748b;">// [API_SLOT: /api/social/video-upscale]</span>
+        </div>
+
+        <label style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px dashed #bfb9ae;border-radius:10px;background:rgba(247,246,242,0.85);cursor:pointer;font-size:12.5px;font-weight:700;">
+          <span id="vidFileLabel">Upload Video (MP4 / WebM / MOV)</span>
+          <span class="badge">MAX 5M</span>
+          <input type="file" id="vidFileInput" accept="video/mp4,video/webm,video/quicktime,video/*" hidden />
+        </label>
+        <button type="button" class="btn btn-outline btn-sm" id="loadSampleVidBtn">Load Sample 420p Clip</button>
+
+        <div id="vidCapError" style="display:none;padding:10px 12px;border-radius:10px;background:rgba(225,29,72,0.08);border:1px solid #e11d48;font-size:12px;color:#9f1239;">
+          Video exceeds the strict <strong>5-minute (300s)</strong> maximum duration limit. <a href="social-video-editor.html" style="color:#ff4713;font-weight:700;">Trim it first in Social Video Editor &rarr;</a>
+        </div>
+
+        <div>
+          <div style="font-size:11.5px;font-weight:700;margin-bottom:6px;">Target Output Resolution (420p &rarr; 4K)</div>
+          <div class="res-pills" id="vidResGroup">
+            <button type="button" class="res-pill" data-height="720" data-label="720p"><span>720p HD</span><span class="sub">1280&times;720</span></button>
+            <button type="button" class="res-pill is-active" data-height="1080" data-label="1080p"><span>1080p Full HD</span><span class="sub">1920&times;1080</span></button>
+            <button type="button" class="res-pill" data-height="1440" data-label="1440p"><span>1440p 2K</span><span class="sub">2560&times;1440</span></button>
+            <button type="button" class="res-pill" data-height="2160" data-label="2160p"><span>2160p 4K</span><span class="sub">3840&times;2160</span></button>
+          </div>
+        </div>
+
+        <label style="font-size:11px;font-family:var(--font-mono);display:flex;flex-direction:column;gap:3px;">
+          <span>Edge Sharpness: <strong id="vidSharpVal">40%</strong></span>
+          <input type="range" id="vidSharpSlider" min="0" max="100" step="5" value="40" style="accent-color:var(--vermilion);" />
+        </label>
+        <label style="font-size:11px;font-family:var(--font-mono);display:flex;flex-direction:column;gap:3px;">
+          <span>Clarity / Contrast: <strong id="vidClarityVal">108%</strong></span>
+          <input type="range" id="vidClaritySlider" min="80" max="140" step="2" value="108" style="accent-color:var(--vermilion);" />
+        </label>
+        <label style="font-size:11px;font-family:var(--font-mono);display:flex;flex-direction:column;gap:3px;">
+          <span>Softening: <strong id="vidSoftVal">12%</strong></span>
+          <input type="range" id="vidSoftSlider" min="0" max="100" step="5" value="12" style="accent-color:var(--vermilion);" />
+        </label>
+
+        <div id="vidProgressWrap" class="progress-wrap">
+          <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11px;">
+            <span>Upscaling Frames...</span>
+            <strong id="vidProgressLabel">0%</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="vidProgressFill"></div>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="exportVidBtn" style="width:100%;justify-content:center;">
+          Export Upscaled Video (.webm · ₹15) &rarr;
+        </button>
+      </aside>
+
+      <section class="surface-card" style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <h2 style="margin:0;font-family:'Syne',sans-serif;font-size:17px;">Live Preview Stage</h2>
+          <span class="mono" id="vidDimBadge" style="font-size:11.5px;color:#475569;">Source: &mdash; &rarr; Target: &mdash;</span>
+        </div>
+        <div class="upscale-stage">
+          <canvas id="vidUpscaleCanvas" width="960" height="540"></canvas>
+        </div>
+        <video id="vidSourceEl" playsinline crossorigin="anonymous" hidden></video>
+      </section>
+    </section>
+  </main>
+
+  <script src="assets/js/api-slots.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/video-upscaler.js"></script>
+</body>
+</html>

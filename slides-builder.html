@@ -1,0 +1,508 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presentation Deck / Slides Builder (₹10) — WORKFLOW.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js" defer></script>
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <style>
+    .slides-wrap {
+      max-width: 1400px;
+      margin: 24px auto 54px;
+      padding: 0 clamp(16px, 3vw, 36px);
+      display: grid;
+      grid-template-columns: minmax(340px, 420px) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .stage-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .slide-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .slide-stage-outer {
+      background: #0c0f14;
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* 16:9 Widescreen Slide Canvas */
+    .slide-canvas-16x9 {
+      width: 100%;
+      max-width: 820px;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      padding: 36px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .slide-canvas-16x9.theme-alabaster {
+      background: #f7f6f2;
+      color: #0c0f14;
+      border: 1px solid #e5e2dc;
+    }
+
+    .slide-canvas-16x9.theme-obsidian {
+      background: radial-gradient(circle at 85% 20%, rgba(255, 71, 19, 0.22), #0c0f14 60%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .slide-canvas-16x9.theme-vermilion {
+      background: linear-gradient(135deg, #ff4713 0%, #e63b09 55%, #0c0f14 140%);
+      color: #ffffff;
+    }
+
+    .slide-editable-title {
+      margin: 0;
+      font-family: "Syne", sans-serif;
+      font-size: clamp(1.25rem, 2.3vw, 1.9rem);
+      font-weight: 800;
+      line-height: 1.15;
+      outline: none;
+    }
+
+    .slide-bullets-list {
+      margin: 12px 0 0;
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: clamp(0.85rem, 1.3vw, 1.05rem);
+      line-height: 1.45;
+    }
+
+    .slide-bullets-list li {
+      outline: none;
+    }
+
+    .slide-comp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .slide-comp-box {
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: rgba(128, 128, 128, 0.12);
+      border: 1px solid rgba(128, 128, 128, 0.22);
+    }
+
+    .slide-flow-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+
+    .slide-flow-node {
+      flex: 1;
+      min-width: 110px;
+      padding: 14px 10px;
+      border-radius: 10px;
+      background: #ff4713;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .slide-bars-wrap {
+      display: flex;
+      align-items: flex-end;
+      gap: 18px;
+      height: 170px;
+      padding: 16px 12px 24px;
+      border-bottom: 2px solid currentColor;
+      margin-top: 8px;
+    }
+
+    .slide-bar-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+    }
+
+    .slide-bar-fill {
+      width: 60%;
+      background: #ff4713;
+      border-radius: 6px 6px 0 0;
+      min-height: 14px;
+    }
+
+    /* Filmstrip */
+    .filmstrip {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 6px 2px;
+    }
+
+    .thumb-card {
+      min-width: 156px;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-light);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .thumb-card.active {
+      border: 2px solid var(--vermilion);
+      background: #ffffff;
+    }
+
+    .thumb-actions {
+      display: flex;
+      gap: 4px;
+      justify-content: flex-end;
+    }
+
+    .mini-act-btn {
+      border: 1px solid var(--border-light);
+      background: #ffffff;
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Grid Overview */
+    .grid-overview {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .overview-tile {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-light);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .overview-tile.active {
+      border: 2px solid var(--vermilion);
+      background: #ffffff;
+    }
+
+    .notes-panel {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Template Modal */
+    .tpl-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: rgba(12, 15, 20, 0.78);
+      backdrop-filter: blur(10px);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .tpl-modal-card {
+      width: 100%;
+      max-width: 960px;
+      max-height: 86vh;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow-dark);
+    }
+
+    .tpl-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .tpl-card {
+      text-align: left;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-light);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: border-color 160ms ease, transform 160ms ease;
+    }
+
+    .tpl-card:hover {
+      border-color: var(--vermilion);
+      transform: translateY(-2px);
+    }
+
+    /* Fullscreen Presenter Overlay */
+    .presenter-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      background: #0c0f14;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      gap: 16px;
+    }
+
+    .presenter-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+    }
+
+    @media (max-width: 1020px) {
+      .slides-wrap {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header id="sharedNavbar"></header>
+
+  <main class="slides-wrap">
+    <!-- LEFT PANEL: INPUTS & BOUNDED SLAB -->
+    <section class="surface-card" style="display:flex;flex-direction:column;gap:14px;">
+      <div>
+        <span class="badge badge-vermilion">₹10 / DECK &middot; MAX 10 SLIDES</span>
+        <h1 style="margin:10px 0 6px;font-family:'Syne',sans-serif;font-size:21px;">Presentation Deck Builder</h1>
+        <p style="margin:0;color:#64748b;font-size:13px;">
+          Generate 16:9 widescreen decks with flowcharts, bar charts, speaker notes, and instant <span class="mono">.pptx</span> / <span class="mono">.html</span> export.
+        </p>
+      </div>
+
+      <!-- Quick Presets + 30+ Template Library Trigger -->
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+        <button type="button" class="btn btn-dark btn-sm" id="openTplModalBtn">Browse 30+ Templates (₹10)</button>
+        <button type="button" class="filter-pill" style="padding:5px 10px;font-size:11px;" id="presetOsSlidesBtn">OS Scheduling</button>
+        <button type="button" class="filter-pill" style="padding:5px 10px;font-size:11px;" id="presetFinSlidesBtn">Quarterly KPI</button>
+        <button type="button" class="filter-pill" style="padding:5px 10px;font-size:11px;" id="presetEcomSlidesBtn">E-Commerce Pitch</button>
+      </div>
+
+      <div class="field">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <label for="slidesTopicInput">Presentation Topic / Subject</label>
+          <span style="font-size:10.5px;font-family:var(--font-mono);font-weight:700;color:var(--vermilion);text-transform:uppercase;">Required</span>
+        </div>
+        <textarea id="slidesTopicInput" rows="3" required placeholder="e.g., Operating Systems CPU Scheduling &amp; Deadlock Prevention"></textarea>
+        <div id="slidesTopicError" class="hidden" style="font-size:12px;font-weight:600;color:#e11d48;">
+          Please enter a presentation topic before generating.
+        </div>
+      </div>
+
+      <!-- Optional Presenter Meta -->
+      <div class="grid-2" style="gap:8px;">
+        <div class="field">
+          <label for="slidesPresenter">Presenter Name (Optional)</label>
+          <input type="text" id="slidesPresenter" placeholder="Optional" />
+        </div>
+        <div class="field">
+          <label for="slidesOrg">Course / Org (Optional)</label>
+          <input type="text" id="slidesOrg" placeholder="Optional" />
+        </div>
+      </div>
+
+      <div class="grid-2" style="gap:8px;">
+        <div class="field">
+          <label for="slidesDate">Date (Optional)</label>
+          <input type="date" id="slidesDate" />
+        </div>
+        <div class="field">
+          <label for="slidesDomain">Domain / Deck Type</label>
+          <select id="slidesDomain">
+            <option value="Academic / Seminar">Academic / Seminar</option>
+            <option value="Project / Capstone">Project / Capstone</option>
+            <option value="Business / Finance / MBA">Business / Finance / MBA</option>
+            <option value="Tech / Architecture">Tech / Architecture</option>
+            <option value="Product / Brand">Product / Brand</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2" style="gap:8px;">
+        <div class="field">
+          <label for="slidesCountSelect">Slide Count Cap (₹10)</label>
+          <select id="slidesCountSelect">
+            <option value="6">6 Slides (₹10)</option>
+            <option value="10">10 Slides (₹10 · Max Cap)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="slidesThemeSelect">Slide Theme</label>
+          <select id="slidesThemeSelect">
+            <option value="alabaster">Alabaster Crisp</option>
+            <option value="obsidian">Obsidian Dark</option>
+            <option value="vermilion">Vermilion Accent</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary" id="generateSlidesBtn">
+        Generate Deck (₹10) &rarr;
+      </button>
+      <div style="font-size:12px;color:#64748b;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span>Capped at 6 or 10 slides &middot; ₹10 flat</span>
+        <a href="checkout.html?pack=starter" style="color:var(--vermilion);font-weight:700;text-decoration:none;">Top-Up in Checkout &rarr;</a>
+      </div>
+    </section>
+
+    <!-- RIGHT PANEL: 16:9 STAGE, FILMSTRIP, NOTES & EXPORTS -->
+    <section class="surface-card stage-panel">
+      <div class="slide-toolbar">
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm" id="prevSlideBtn" disabled>&larr; Prev</button>
+          <span class="mono" id="slideCounter" style="font-size:12px;font-weight:700;">Slide 0 of 0</span>
+          <button type="button" class="btn btn-outline btn-sm" id="nextSlideBtn" disabled>Next &rarr;</button>
+
+          <select id="slideLayoutSelect" class="filter-pill" style="padding:5px 10px;font-size:11.5px;" title="Switch Active Slide Layout" disabled>
+            <option value="hero">Layout: Hero / Title</option>
+            <option value="bullets">Layout: Key Points</option>
+            <option value="comparison">Layout: 2-Column Comparison</option>
+            <option value="flowchart">Layout: Flowchart Diagram</option>
+            <option value="chart">Layout: Bar / Metric Chart</option>
+            <option value="conclusion">Layout: Summary / Callout</option>
+          </select>
+
+          <button type="button" class="filter-pill" id="addSlideBtn" style="padding:5px 10px;font-size:11.5px;" disabled>+ Add Slide</button>
+          <button type="button" class="filter-pill" id="toggleGridBtn" style="padding:5px 10px;font-size:11.5px;">Grid</button>
+          <button type="button" class="filter-pill active" id="toggleNotesBtn" style="padding:5px 10px;font-size:11.5px;">Notes</button>
+          <button type="button" class="btn btn-dark btn-sm" id="presentDeckBtn" disabled>Present</button>
+        </div>
+
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm" id="copyOutlineBtn">Copy Script</button>
+          <button type="button" class="btn btn-outline btn-sm" id="downloadMdDeckBtn">(.md)</button>
+          <button type="button" class="btn btn-dark btn-sm" id="downloadHtmlDeckBtn">(.html)</button>
+          <button type="button" class="btn btn-primary btn-sm" id="downloadPptxBtn">Download .pptx</button>
+        </div>
+      </div>
+
+      <!-- 16:9 Slide Stage -->
+      <div class="slide-stage-outer" id="slideStageOuter">
+        <div class="slide-canvas-16x9 theme-alabaster" id="slideCanvasBox">
+          <div style="margin:auto;text-align:center;color:#64748b;">
+            <strong style="font-family:'Syne',sans-serif;font-size:18px;display:block;margin-bottom:6px;">No Deck Generated Yet</strong>
+            <span style="font-size:13px;">Choose a preset or enter a topic on the left and click <strong>Generate Deck (₹10)</strong>.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid Overview (hidden by default) -->
+      <div class="grid-overview hidden" id="slideGridOverview"></div>
+
+      <!-- Speaker Notes Panel -->
+      <div class="notes-panel" id="slideNotesPanel">
+        <strong style="font-size:11.5px;font-family:var(--font-mono);color:#475569;text-transform:uppercase;">Speaker Notes (Editable)</strong>
+        <textarea id="slideNotesInput" rows="2" placeholder="Speaker talking points for the active slide..." style="width:100%;border:1px solid var(--border-light);border-radius:6px;padding:8px;font-size:13px;"></textarea>
+      </div>
+
+      <!-- Slide Filmstrip -->
+      <div class="filmstrip" id="slideFilmstrip"></div>
+    </section>
+  </main>
+
+  <!-- 30+ PAID TEMPLATE LIBRARY MODAL -->
+  <div class="tpl-modal-backdrop hidden" id="slidesTemplateModal" role="dialog" aria-modal="true">
+    <div class="tpl-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+        <div>
+          <span class="badge badge-vermilion">30+ STRUCTURED TEMPLATES &middot; ₹10 / DECK</span>
+          <h2 style="margin:6px 0 0;font-family:'Syne',sans-serif;font-size:20px;">Choose a Presentation Template</h2>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="closeTplModalBtn">Close &times;</button>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;" id="tplCatTabs">
+          <button type="button" class="filter-pill active" data-cat="all">All (30)</button>
+          <button type="button" class="filter-pill" data-cat="Academic">Academic &amp; Seminar</button>
+          <button type="button" class="filter-pill" data-cat="MBA">MBA &amp; Finance</button>
+          <button type="button" class="filter-pill" data-cat="Tech">Tech &amp; Startup</button>
+          <button type="button" class="filter-pill" data-cat="Career">Internship &amp; Workshops</button>
+        </div>
+        <input type="text" id="tplSearchInput" placeholder="Search templates..." style="padding:7px 12px;border:1px solid var(--border-light);border-radius:999px;font-size:12.5px;min-width:200px;" />
+      </div>
+
+      <div class="tpl-grid" id="tplLibraryGrid"></div>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN PRESENTER OVERLAY -->
+  <div class="presenter-overlay hidden" id="presenterOverlay">
+    <div class="slide-canvas-16x9 theme-alabaster" id="presenterCanvasBox" style="max-width:1080px;"></div>
+    <div class="presenter-bar">
+      <button type="button" class="btn btn-outline btn-sm" id="presPrevBtn">&larr; Prev</button>
+      <span id="presCounter">Slide 1 / 1</span>
+      <button type="button" class="btn btn-outline btn-sm" id="presNextBtn">Next &rarr;</button>
+      <button type="button" class="btn btn-primary btn-sm" id="presExitBtn">Exit (Esc)</button>
+    </div>
+  </div>
+
+  <script src="assets/js/api-slots.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/slides-builder.js"></script>
+</body>
+</html>

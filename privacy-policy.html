@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — WORKFLOW.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="stylesheet" href="assets/css/legal.css" />
+</head>
+<body>
+  <header id="sharedNavbar"></header>
+
+  <main class="legal-shell">
+    <section class="dark-card legal-hero">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span class="badge badge-vermilion">LAST UPDATED: NOVEMBER 2026</span>
+        <span class="badge" style="background:rgba(255,255,255,0.12);color:#fff;">100% LOCAL-FIRST</span>
+      </div>
+      <h1 style="margin:0;font-family:'Syne',sans-serif;font-size:clamp(1.7rem,3vw,2.3rem);">
+        Privacy Policy
+      </h1>
+      <p style="margin:0;color:#94a3b8;font-size:14px;line-height:1.6;">
+        WORKFLOW. is engineered for zero server storage: your notes, documents, images, and videos never leave your browser.
+      </p>
+      <nav class="legal-switcher" aria-label="Legal Documents">
+        <a href="terms-of-service.html" class="legal-pill">Terms of Service</a>
+        <a href="privacy-policy.html" class="legal-pill is-active">Privacy Policy</a>
+        <a href="refund-policy.html" class="legal-pill">Refund &amp; Usage Policy</a>
+      </nav>
+    </section>
+
+    <article class="surface-card legal-section">
+      <span class="legal-num">01 / ZERO SERVER STORAGE</span>
+      <h2>Zero Server Storage Guarantee</h2>
+      <p>
+        Uploaded images, videos, handwriting samples, resumes, Word/PDF files, and generated outputs are processed strictly in-memory inside your browser.
+      </p>
+      <ul class="legal-list">
+        <li>WORKFLOW. does not upload, inspect, archive, or train models on your personal files.</li>
+        <li>Closing or refreshing your browser tab clears active in-memory media buffers immediately.</li>
+      </ul>
+    </article>
+
+    <article class="surface-card legal-section">
+      <span class="legal-num">02 / BROWSER LOCALSTORAGE</span>
+      <h2>Browser <code class="mono">localStorage</code> Data</h2>
+      <p>
+        To keep your workspace fast without requiring an account or database, WORKFLOW. stores lightweight preferences strictly on your own device via <code class="mono">localStorage</code>:
+      </p>
+      <ul class="legal-list">
+        <li>Wallet credit balance (<code class="mono">prepflow_balance</code>) and recent local activity log (<code class="mono">prepflow_activity_log</code>).</li>
+        <li>Optional profile/header preferences, saved ATS resume drafts, and optional checkout receipt details.</li>
+        <li>Clearing your browser site data or using the Profile page&rsquo;s reset control removes this local data completely.</li>
+      </ul>
+    </article>
+
+    <article class="surface-card legal-section">
+      <span class="legal-num">03 / PAYMENTS &amp; CLUB UPDATES</span>
+      <h2>Payment Processing &amp; Optional Communications</h2>
+      <p>
+        Wallet top-ups use Razorpay Standard Checkout (<code class="mono">// [API_SLOT]</code>). WORKFLOW. never collects, sees, or stores your UPI PIN, card number, CVV, or netbanking credentials.
+      </p>
+      <ul class="legal-list">
+        <li>If you voluntarily submit your email in the <strong>WORKFLOW. CLUB</strong> footer form, it is used solely for release notes and template drop notifications.</li>
+        <li>Optional Buyer Name / Email fields in Checkout are skipped unless you choose to enter them.</li>
+      </ul>
+    </article>
+
+    <article class="surface-card legal-section">
+      <span class="legal-num">04 / USER CONTROL &amp; CONTACT</span>
+      <h2>User Control &amp; Contact</h2>
+      <p>
+        You retain complete control over all local files and browser-stored settings at all times. For privacy questions or data requests, email <a href="mailto:hello@workflow.app" style="color:var(--vermilion);font-weight:700;">hello@workflow.app</a>.
+      </p>
+    </article>
+
+    <section class="surface-card legal-contact-card">
+      <div>
+        <strong style="font-family:'Syne',sans-serif;font-size:17px;">Privacy Questions?</strong>
+        <div style="font-size:13px;color:#64748b;margin-top:2px;">Contact our privacy desk at <a href="mailto:hello@workflow.app" style="color:var(--vermilion);font-weight:700;">hello@workflow.app</a>.</div>
+      </div>
+      <a href="profile.html" class="btn btn-dark btn-sm">Manage Local Profile Data &rarr;</a>
+    </section>
+  </main>
+
+  <footer id="sharedFooter"></footer>
+
+  <script src="assets/js/api-slots.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

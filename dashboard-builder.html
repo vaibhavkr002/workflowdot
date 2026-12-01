@@ -1,0 +1,169 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Analyst Dashboard Generator (₹5) — WORKFLOW.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <style>
+    .dash-wrap {
+      max-width: 1340px;
+      margin: 26px auto 52px;
+      padding: 0 clamp(20px, 4vw, 48px);
+      display: grid;
+      grid-template-columns: minmax(340px, 440px) minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .iframe-stage {
+      background: #0c0f14;
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      justify-content: center;
+      min-height: 620px;
+    }
+
+    #dashPreviewFrame {
+      width: 100%;
+      height: 600px;
+      border: none;
+      border-radius: 10px;
+      background: #f7f6f2;
+      transition: width 220ms ease;
+    }
+
+    #dashPreviewFrame.mobile-view {
+      width: 375px;
+    }
+
+    .csv-upload-box {
+      border: 1px dashed #cbc6bc;
+      background: var(--bg-canvas);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 980px) {
+      .dash-wrap {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header id="sharedNavbar"></header>
+
+  <main class="dash-wrap">
+    <!-- LEFT: DATA ANALYST INPUTS -->
+    <section class="surface-card" style="display:flex;flex-direction:column;gap:16px;">
+      <div>
+        <span class="badge badge-vermilion">₹5 / DASHBOARD &middot; DATA ANALYST ENGINE</span>
+        <h1 style="margin:10px 0 6px;font-family:'Syne',sans-serif;font-size:21px;">Data Analyst Dashboard Generator</h1>
+        <p style="margin:0;color:#64748b;font-size:13.5px;">
+          Paste KPI pairs or upload a <span class="mono">.csv</span> in browser memory to generate an interactive single-file dashboard with Canvas charts &amp; sortable tables.
+        </p>
+      </div>
+
+      <!-- Quick 1-Click Analyst Presets -->
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span style="font-size:12px;font-weight:700;color:#475569;">Analyst Presets:</span>
+        <button type="button" class="filter-pill" id="presetBudgetBtn">Cost &amp; Budget Variance</button>
+        <button type="button" class="filter-pill" id="presetSalesBtn">Sales &amp; Conversion Funnel</button>
+      </div>
+
+      <div class="field">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <label for="dashTitleInput">Dashboard Title / Domain</label>
+          <span style="font-size:10.5px;font-family:var(--font-mono);font-weight:700;color:var(--vermilion);text-transform:uppercase;">Required</span>
+        </div>
+        <input type="text" id="dashTitleInput" required placeholder="e.g., Q4 Department Budget Variance Tracker" />
+        <div id="dashTitleError" class="hidden" style="font-size:12px;font-weight:600;color:#e11d48;">
+          Please enter a dashboard title or domain before generating.
+        </div>
+      </div>
+
+      <!-- Data Source Mode Toggle -->
+      <div class="field">
+        <label>Data Source Mode</label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button type="button" class="filter-pill active" id="modeKpiBtn" data-mode="kpi">KPI &amp; Metric Pairs</button>
+          <button type="button" class="filter-pill" id="modeCsvBtn" data-mode="csv">Tabular / CSV Data</button>
+        </div>
+      </div>
+
+      <!-- Mode 1: KPI Pairs -->
+      <div class="field" id="kpiInputGroup">
+        <label for="dashKpiInput">KPI &amp; Metric Pairs (Label:Value)</label>
+        <textarea id="dashKpiInput" rows="4" placeholder="Marketing: 84000, Engineering: 120000, Operations: 62000, Support: 41000"></textarea>
+      </div>
+
+      <!-- Mode 2: CSV Paste / Upload -->
+      <div class="field hidden" id="csvInputGroup" style="gap:10px;">
+        <label class="csv-upload-box" for="dashCsvFileInput">
+          <input type="file" id="dashCsvFileInput" accept=".csv,text/csv" hidden />
+          <span><strong>Upload .csv File</strong> (In-Memory Only)</span>
+          <span class="badge">Choose CSV</span>
+        </label>
+        <div class="field">
+          <label for="dashCsvTextarea">Or Paste Tabular / CSV Rows</label>
+          <textarea id="dashCsvTextarea" rows="5" placeholder="Department,Budget,Actual,Variance%,Status&#10;Engineering,120000,115000,-4.2%,On Track"></textarea>
+        </div>
+      </div>
+
+      <!-- Analyst Focus Selector -->
+      <div class="field">
+        <label for="dashFocusSelect">Analyst Focus / Breakdown</label>
+        <select id="dashFocusSelect">
+          <option value="Variance & Budget vs Actual">Variance &amp; Budget vs Actual</option>
+          <option value="Trend & Time-Series">Trend &amp; Time-Series</option>
+          <option value="Category Breakdown & Outlier Table">Category Breakdown &amp; Outlier Table</option>
+          <option value="Executive Summary">Executive Summary</option>
+        </select>
+      </div>
+
+      <button type="button" class="btn btn-primary" id="generateDashBtn">
+        Generate Analyst Dashboard (₹5) &rarr;
+      </button>
+      <div style="font-size:12px;color:#64748b;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span>Client-side CSV &amp; KPI engine &middot; ₹5 flat</span>
+        <a href="checkout.html?pack=starter" style="color:var(--vermilion);font-weight:700;text-decoration:none;">Top-Up in Checkout &rarr;</a>
+      </div>
+    </section>
+
+    <!-- RIGHT: LIVE SANDBOXED PREVIEW & EXPORT -->
+    <section class="surface-card" style="display:flex;flex-direction:column;gap:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="filter-pill active" id="viewDesktopBtn">Desktop</button>
+          <button type="button" class="filter-pill" id="viewMobileBtn">Mobile (375px)</button>
+        </div>
+        <button type="button" class="btn btn-dark btn-sm" id="downloadDashHtmlBtn">
+          Download Single-File (.html)
+        </button>
+      </div>
+
+      <div class="iframe-stage">
+        <iframe id="dashPreviewFrame" sandbox="allow-scripts" title="Data Analyst Dashboard Live Preview"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/api-slots.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/dashboard-builder.js"></script>
+</body>
+</html>
